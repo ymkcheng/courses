@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- I3840 W11（2026-12-01）學生手機上開的那一頁：這一堂每一步要跟 AI 說的話，每一段旁邊一個複製鍵。
-     票〇（2026-11-30）做骨架；同日晚上票四到九填字（第五到七站的問法在 自檢/W11-樣品-示範問AI-2026-11-30.md 第九節實測過，第五站加了「附點得開的連結」那一句還沒測）。
+     票〇（2026-11-30）做骨架；2026-12-01 早上第 6 站改成搭檔用自己的手機掃碼玩、設計者邊看邊記（加做碼的格子）；同日晚上票四到九填字（第五到七站的問法在 自檢/W11-樣品-示範問AI-2026-11-30.md 第九節實測過，第五站加了「附點得開的連結」那一句還沒測）。
      公開網址預定 https://ymkcheng.github.io/courses/115-1/I3840/W11-ai.html（大地圖上的碼指向這裡），Kevin 說可以才推。
      這一頁不放學生名字、不放表單以外的私人連結。 -->
 <html lang="zh-Hant">
@@ -28,6 +28,11 @@
   button.copy.done { background:#2e7d32; }
   .blk.empty button.copy { background:#c9cdd0; }
   a.go { display:block; text-align:center; font-size:18px; font-weight:700; padding:12px; border-radius:10px; border:2px solid var(--c); color:var(--c); text-decoration:none; margin:4px 0 12px; background:#fff; }
+  .qrmk input.gl { width:100%; font:inherit; font-size:16px; padding:10px; border:2px solid var(--line); border-radius:10px; margin:2px 0 10px; }
+  .qrout { text-align:center; margin-top:12px; }
+  .qrimg svg { width:min(80vw,320px); height:auto; background:#fff; padding:6px; border-radius:8px; }
+  .qrnote { font-size:16px; margin:6px 0 0; }
+  .qrerr { color:#c62828; font-size:15px; margin:10px 0 0; }
   footer { color:var(--muted); font-size:14px; padding:4px 16px 28px; }
 </style>
 </head>
@@ -46,12 +51,18 @@
 
 <section style="--c:#2f6f8f">
   <div class="st"><span class="no">第 5 站</span><h2>想怎麼測</h2></div>
-  <div class="blk"><p class="when">另開一則新對話（試玩那一則），貼上下面這一段，把＿＿＿換成你的遊戲</p><p class="say">我是一間掌機公司的遊戲設計師，剛做好一款在手機上玩的遊戲〈＿＿＿〉：＿＿＿（一兩句話說怎麼玩）。我希望玩家玩起來覺得＿＿＿。等一下我有五分鐘可以找一位同學試玩（另外五分鐘我要去當別人的玩家），想知道玩家實際的感受跟我期待的差在哪。請只用人機互動領域裡有根據的使用者測試方法幫我排，每一個方法都寫出出處：誰提出的、哪一年、哪本書或哪篇文章，並附一個點得開的連結；不確定出處的方法不要用。先問我三個問題，把你需要知道的問清楚。問完就停下來，等我回答，我回答完你再幫我排這五分鐘怎麼用，排法裡要寫清楚：玩家玩的時候我要看什麼、玩完我要問什麼。</p><button class="copy">複製</button></div>
+  <div class="blk"><p class="when">另開一則新對話（試玩那一則），貼上下面這一段，把＿＿＿換成你的遊戲</p><p class="say">我是一間掌機公司的遊戲設計師，剛做好一款在手機上玩的遊戲〈＿＿＿〉：＿＿＿（一兩句話說怎麼玩）。我希望玩家玩起來覺得＿＿＿。等一下我有五分鐘可以找一位同學試玩（另外五分鐘我要去當別人的玩家），玩家會用他自己的手機玩，我在旁邊用我的手機邊看邊記，想知道玩家實際的感受跟我期待的差在哪。請只用人機互動領域裡有根據的使用者測試方法幫我排，每一個方法都寫出出處：誰提出的、哪一年、哪本書或哪篇文章，並附一個點得開的連結；不確定出處的方法不要用。先問我三個問題，把你需要知道的問清楚。問完就停下來，等我回答，我回答完你再幫我排這五分鐘怎麼用，排法裡要寫清楚：玩家玩的時候我要看什麼、玩完我要問什麼。</p><button class="copy">複製</button></div>
 </section>
 
 <section style="--c:#a07a1c">
   <div class="st"><span class="no">第 6 站</span><h2>試玩</h2></div>
-  <div class="blk"><p class="when">每試玩完一位，在試玩那一則貼上下面這一段，把＿＿＿換成你看到、聽到的</p><p class="say">試玩紀錄，第＿位玩家。玩的時候：＿＿＿（他做了什麼、卡在哪、說了什麼）。玩完我問他，他說：＿＿＿。先幫我記下來就好，還不用整理，等我說「整理成修改建議報告」再整理。</p><button class="copy">複製</button></div>
+  <div class="blk qrmk"><p class="when">搭檔要玩之前：在做遊戲那一則按遊戲右上角的分享，複製連結，貼在下面的格子，按「做成碼」，把螢幕轉給搭檔，請他用自己的手機掃</p>
+    <input class="gl" type="url" inputmode="url" placeholder="在這裡貼上你的遊戲連結" aria-label="你的遊戲連結">
+    <button class="copy mk">做成碼</button>
+    <div class="qrout" hidden><div class="qrimg"></div><p class="qrnote">請搭檔用手機相機掃這個碼，遊戲會在他的手機上打開</p></div>
+    <p class="qrerr" hidden>貼上的不像遊戲連結，連結要從 https:// 開頭，請回做遊戲那一則按分享再複製一次</p></div>
+  <div class="blk"><p class="when">搭檔開始玩的時候：回到試玩那一則，先貼上下面這一段再送出，接著邊看邊打，看到什麼就打一句送出</p><p class="say">接下來我要記第＿位玩家試玩的過程。我會邊看邊打，一次送一句，你每一句只要回「記下了」，不用給建議，也還不用整理，等我說「整理成修改建議報告」再整理。</p><button class="copy">複製</button></div>
+  <div class="blk"><p class="when">玩完，照排法問他，在試玩那一則貼上下面這一段，把＿＿＿換成他說的再送出</p><p class="say">玩完我問他，他說：＿＿＿</p><button class="copy">複製</button></div>
 </section>
 
 <section style="--c:#c8412f">
@@ -69,9 +80,25 @@
 
 <footer>人機互動入門　2026-12-01</footer>
 
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <script>
   // 複製：先用 navigator.clipboard（https 才有），不行就退回選取加 execCommand，兩條都不行就把字選起來請學生長按複製。
-  document.querySelectorAll("button.copy").forEach(b => {
+  // 第 6 站：貼上遊戲連結，做成碼給搭檔掃（2026-12-01 Kevin：玩家用自己的手機玩，設計者留著手機邊看邊記）。
+  // 用 qrcode-generator 1.4.4（jsDelivr），在手機上畫，不送到任何地方
+  document.querySelectorAll(".qrmk").forEach(box => {
+    const inp = box.querySelector("input.gl"), out = box.querySelector(".qrout"), err = box.querySelector(".qrerr");
+    const 錯字 = err.textContent;
+    box.querySelector("button.mk").addEventListener("click", () => {
+      const m = inp.value.match(/https?:\/\/\S+/);
+      out.hidden = true; err.hidden = true;
+      if (!m) { err.textContent = 錯字; err.hidden = false; return; }
+      if (typeof qrcode !== "function") { err.textContent = "做碼的程式沒載到，請重新整理這一頁再試"; err.hidden = false; return; }
+      const q = qrcode(0, "M"); q.addData(m[0]); q.make();
+      box.querySelector(".qrimg").innerHTML = q.createSvgTag({ cellSize: 8, margin: 4, scalable: true });
+      out.hidden = false;
+    });
+  });
+  document.querySelectorAll("button.copy:not(.mk)").forEach(b => {
     b.addEventListener("click", async () => {
       if (b.parentElement.classList.contains("empty")) return;   // 還沒填的那一段不複製佔位字
       const t = b.parentElement.querySelector(".say").textContent;
