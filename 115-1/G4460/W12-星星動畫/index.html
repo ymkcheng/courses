@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G4460 W12 開場動畫：一根迴紋針變成一顆會亮的星星</title>
+<!--
+  漸層一律用 userSpaceOnUse：線段水平或垂直時，objectBoundingBox 的外框是 0，線會整條消失（2026-12-08 驗到）。
+  2026-12-08 W12 設計 session 做。分鏡與定案在 ../../單元/W12-設計規劃-零碎想法.md「開場動畫」。
+  風格接 W11 大地圖的夜空燈串：深藍夜色、銀白細線、LED 暖黃光暈。沒有聲音、沒有字。
+  工具：GSAP 3.15 核心（attr 補間線段的兩個端點），不用付費外掛也不用 MorphSVG：
+  20 條線段從迴紋針的形狀，一個形狀一個形狀走到星星。
+  星星的形狀照 CIO 團隊《文青電路 v3》版型的做法：外框（負極）加中心伸到頂點的線（正極），
+  只有外框會短路。LED 照 SMD3528（約 3.5×2.8 公釐）、鈕扣電池照 CR2032（直徑 20 公釐）的實際比例。
+  操作：點一下畫面播放，播完再點一下從頭播。網址加 ?autoplay=1 會自己開始。
+-->
+<style>
+  html, body { margin: 0; height: 100%; background: #0b1622; overflow: hidden; cursor: pointer; }
+  svg { display: block; width: 100vw; height: 100vh; }
+  #play { transition: opacity .4s; }
+  @media (prefers-reduced-motion: reduce) { .breathe { animation: none !important; } }
+</style>
+</head>
+<body>
+<svg id="s" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" aria-label="一根迴紋針分解成線段，排成各種形狀，最後成為一顆頂點發亮的星星">
+  <defs>
+    <radialGradient id="vignette" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#132538"/>
+      <stop offset="100%" stop-color="#070f18"/>
+    </radialGradient>
+    <linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="520" y1="160" x2="1080" y2="740" spreadMethod="reflect">
+      <stop offset="0%" stop-color="#f4f7fb"/>
+      <stop offset="55%" stop-color="#b9c4cf"/>
+      <stop offset="100%" stop-color="#8a96a3"/>
+    </linearGradient>
+    <radialGradient id="cell" cx="40%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#f1f4f7"/>
+      <stop offset="60%" stop-color="#aab4be"/>
+      <stop offset="100%" stop-color="#6c7781"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff6d6" stop-opacity="1"/>
+      <stop offset="25%" stop-color="#ffd34d" stop-opacity=".9"/>
+      <stop offset="60%" stop-color="#ffb02e" stop-opacity=".28"/>
+      <stop offset="100%" stop-color="#ff9a1f" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#vignette)"/>
+  <g id="dust"></g>
+  <g id="cam">
+    <path id="clip" fill="none" stroke="url(#metal)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"
+      d="M600 495 L1040 495 A45 45 0 0 0 1040 405 L620 405 A35 35 0 0 0 620 475 L980 475 A25 25 0 0 0 980 425 L700 425"/>
+    <path id="sheen" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0" filter="url(#soft)"
+      d="M600 495 L1040 495 A45 45 0 0 0 1040 405 L620 405 A35 35 0 0 0 620 475 L980 475 A25 25 0 0 0 980 425 L700 425"/>
+    <g id="segs" stroke="url(#metal)" stroke-width="9" stroke-linecap="round"></g>
+    <g id="glows"></g>
+    <g id="cellg" opacity="0">
+      <circle cx="800" cy="450" r="77" fill="url(#cell)" stroke="#5d6872" stroke-width="3"/>
+      <circle cx="800" cy="450" r="62" fill="none" stroke="#e8edf2" stroke-width="2" opacity=".6"/>
+    </g>
+    <g id="spokesTop" stroke="url(#metal)" stroke-width="9" stroke-linecap="round"></g>
+    <g id="leds"></g>
+    <g id="flashes"></g>
+  </g>
+  <g id="play" fill="#ffffff" opacity=".85">
+    <circle cx="800" cy="450" r="64" fill="none" stroke="#ffffff" stroke-width="4" opacity=".5"/>
+    <path d="M782 422 L782 478 L830 450 Z"/>
+  </g>
+</svg>
+<script src="gsap.min.js"></script>
+<script>
+(() => {
+  const NS = "http://www.w3.org/2000/svg";
+  const N = 20, C = { x: 800, y: 450 };
+  const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; };
+  const $ = id => document.getElementById(id);
+
+  // 背景的小星點（很淡，不搶畫面）
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  let seed = 7; const rand = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;  // 固定亂數，每次播都一樣
+  for (let i = 0; i < 70; i++) mk("circle", { cx: rand() * 1600, cy: rand() * 900, r: rand() * 1.6 + .4, fill: "#cfe0ff", opacity: rand() * .35 + .08 }, $("dust"));
+
+  // ---- 形狀：每一個都是 20 條線段的端點 [x1,y1,x2,y2] ----
+  // 迴紋針：沿路徑等分取 21 個點，連成 20 條弦
+  const clip = $("clip"), L = clip.getTotalLength();
+  const pts = Array.from({ length: N + 1 }, (_, i) => clip.getPointAtLength(L * i / N));
+  const S_clip = pts.slice(0, N).map((p, i) => [p.x, p.y, pts[i + 1].x, pts[i + 1].y]);
+
+  // 縮一點點，讓線段之間看得到縫
+  const gap = (s, k = .82) => s.map(([a, b, c, d]) => { const mx = (a + c) / 2, my = (b + d) / 2; return [mx + (a - mx) * k, my + (b - my) * k, mx + (c - mx) * k, my + (d - my) * k]; });
+
+  // 散成一堆：落在中間偏下，長度照原本的，方向亂
+  const S_pile = S_clip.map(([a, b, c, d]) => {
+    const len = Math.hypot(c - a, d - b), ang = rand() * Math.PI, cx = C.x + (rand() - .5) * 260, cy = C.y + 60 + (rand() - .5) * 90;
+    return [cx - Math.cos(ang) * len / 2, cy - Math.sin(ang) * len / 2, cx + Math.cos(ang) * len / 2, cy + Math.sin(ang) * len / 2];
+  });
+
+  // 多邊形：每一邊分成指定的段數
+  const poly = (V, counts) => { const out = []; V.forEach((v, i) => { const w = V[(i + 1) % V.length], n = counts[i];
+    for (let k = 0; k < n; k++) out.push([v[0] + (w[0] - v[0]) * k / n, v[1] + (w[1] - v[1]) * k / n, v[0] + (w[0] - v[0]) * (k + 1) / n, v[1] + (w[1] - v[1]) * (k + 1) / n]); }); return out; };
+  const reg = (n, r, rot = -Math.PI / 2, cx = C.x, cy = C.y) => Array.from({ length: n }, (_, i) => [cx + r * Math.cos(rot + 2 * Math.PI * i / n), cy + r * Math.sin(rot + 2 * Math.PI * i / n)]);
+
+  const S_line = Array.from({ length: N }, (_, i) => [500 + i * 30, C.y, 500 + i * 30 + 30, C.y]);
+  const S_circle = poly(reg(N, 220), Array(N).fill(1));
+  const S_square = poly([[600, 250], [1000, 250], [1000, 650], [600, 650]], [5, 5, 5, 5]);
+  const sq = (cx, cy, h) => [[cx - h, cy - h], [cx + h, cy - h], [cx + h, cy + h], [cx - h, cy + h]];
+  const S_squares = [[800, 450], [800, 290], [960, 450], [800, 610], [640, 450]].flatMap(([x, y]) => poly(sq(x, y, 60), [1, 1, 1, 1]));
+  const S_tri = poly(reg(3, 250, -Math.PI / 2, C.x, C.y + 40), [7, 7, 6]);
+  const S_hex = poly(reg(6, 230, 0), [4, 3, 3, 4, 3, 3]);
+
+  // 星星：外框 10 條（負極），中心到五個頂點各 2 條（正極）
+  const R = 260, r = 108, outer = reg(5, R), inner = reg(5, r, -Math.PI / 2 + Math.PI / 5);
+  const starV = []; for (let i = 0; i < 5; i++) { starV.push(outer[i], inner[i]); }
+  const S_outline = poly(starV, Array(10).fill(1));
+  const spokeEnd = outer.map(([x, y]) => [C.x + (x - C.x) * .86, C.y + (y - C.y) * .86]);   // 正極那條停在頂點前，LED 跨在兩條之間
+  const S_spokes = spokeEnd.flatMap(([x, y]) => { const mx = (C.x + x) / 2, my = (C.y + y) / 2; return [[C.x, C.y, mx, my], [mx, my, x, y]]; });
+  const S_star = [...S_outline, ...S_spokes];
+
+  // ---- 畫線段 ----
+  const segs = S_clip.map(s => mk("line", { x1: s[0], y1: s[1], x2: s[2], y2: s[3], opacity: 0 }, $("segs")));
+  const to = (S, vars) => segs.map((el, i) => gsap.to(el, { attr: { x1: S[i][0], y1: S[i][1], x2: S[i][2], y2: S[i][3] }, ...vars }));
+
+  // LED、光暈、焊點閃光：放在每個頂點靠內一點，跨在外框與正極線之間
+  const ledPos = outer.map(([x, y]) => [C.x + (x - C.x) * .93, C.y + (y - C.y) * .93]);
+  const W = 27, H = 22;   // SMD3528 對 星星半徑約 34 公釐 的比例
+  const glows = [], leds = [], flashes = [];
+  ledPos.forEach(([x, y], i) => {
+    const ang = Math.atan2(y - C.y, x - C.x) * 180 / Math.PI + 90;
+    glows.push(mk("circle", { cx: x, cy: y, r: 120, fill: "url(#glow)", opacity: 0 }, $("glows")));
+    // 外層只管位置與方向，內層只管落下與淡入（兩件寫在同一層，GSAP 會把 transform 重算，LED 就飄走）
+    const holder = mk("g", { transform: `translate(${x} ${y}) rotate(${ang})` }, $("leds"));
+    const g = mk("g", { opacity: 0 }, holder);
+    mk("rect", { x: -W / 2, y: -H / 2, width: W, height: H, rx: 3, fill: "#f4f1e6", stroke: "#c9c3ae", "stroke-width": 2 }, g);
+    mk("circle", { cx: 0, cy: 0, r: 7, fill: "#e9dfb8", class: "chip" }, g);
+    leds.push(g);
+    flashes.push(mk("circle", { cx: x, cy: y, r: 30, fill: "#ffffff", opacity: 0, filter: "url(#soft)" }, $("flashes")));
+  });
+
+  // ---- 時間軸（約 42 秒）----
+  gsap.ticker.lagSmoothing(0);   // 教室電腦卡的時候照真實時間走，不放慢
+  const tl = gsap.timeline({ paused: true, defaults: { ease: "power2.inOut" } });
+  gsap.set("#cam", { svgOrigin: "842 450", scale: .45 });
+  tl.set(segs, { opacity: 0 }).set("#clip", { opacity: 1 }).set("#sheen", { opacity: 0 })
+    .set([...glows, ...flashes], { opacity: 0 }).set(leds, { opacity: 0, y: -40 }).set("#cellg", { opacity: 0, y: -420 })
+    .set("#cam", { scale: .45 });
+  segs.forEach((el, i) => tl.set(el, { attr: { x1: S_clip[i][0], y1: S_clip[i][1], x2: S_clip[i][2], y2: S_clip[i][3] } }, 0));
+
+  // 1. 0–4 秒：桌面中央一根小小的迴紋針，不動
+  tl.to({}, { duration: 4 });
+  // 2. 4–9 秒：鏡頭推近，一道光滑過
+  tl.to("#cam", { scale: 2.4, duration: 5, ease: "power1.inOut" }, 4);
+  tl.set("#sheen", { opacity: .9, attr: { "stroke-dasharray": `90 ${L}`, "stroke-dashoffset": 90 } }, 5.2);
+  tl.to("#sheen", { attr: { "stroke-dashoffset": -L }, duration: 3, ease: "power1.inOut" }, 5.2);
+  tl.to("#sheen", { opacity: 0, duration: .4 }, 8.2);
+  // 3. 9–12 秒：從彎折處一段一段分開，散成一堆
+  tl.set(segs, { opacity: 1 }, 9).set("#clip", { opacity: 0 }, 9);
+  tl.to("#cam", { scale: 1, duration: 1.6 }, 9);
+  const G = gap(S_clip);
+  segs.forEach((el, i) => tl.to(el, { attr: { x1: G[i][0], y1: G[i][1], x2: G[i][2], y2: G[i][3] }, duration: .6, ease: "power1.out" }, 9 + i * .03));
+  segs.forEach((el, i) => tl.to(el, { attr: { x1: S_pile[i][0], y1: S_pile[i][1], x2: S_pile[i][2], y2: S_pile[i][3] }, duration: 1.3, ease: "bounce.out" }, 10.2 + i * .04));
+  // 4. 12–24 秒：排成一條線、圓、正方形、好幾個小正方形、三角形、六角形
+  const shapes = [S_line, S_circle, S_square, S_squares, S_tri, S_hex].map(S => gap(S, .86));
+  shapes.forEach((S, k) => { const t0 = 12 + k * 2; segs.forEach((el, i) => tl.to(el, { attr: { x1: S[i][0], y1: S[i][1], x2: S[i][2], y2: S[i][3] }, duration: 1.1 }, t0 + i * .012)); });
+  // 5. 24–29 秒：排成星星，外框加中心到頂點的五條線
+  segs.forEach((el, i) => tl.to(el, { attr: { x1: S_star[i][0], y1: S_star[i][1], x2: S_star[i][2], y2: S_star[i][3] }, duration: 1.8, ease: "power3.inOut" }, 24 + (i >= 10 ? .9 : 0) + i * .02));
+  tl.to({}, { duration: 1.5 });
+  // 6. 29–33 秒：五顆 LED 一顆一顆落在頂點，焊點閃一下
+  leds.forEach((g, i) => {
+    const t = 29 + i * .75;
+    tl.to(g, { opacity: 1, y: 0, duration: .45, ease: "power2.out" }, t);
+    tl.to(flashes[i], { opacity: .95, duration: .08 }, t + .45).to(flashes[i], { opacity: 0, duration: .45 }, t + .55);
+  });
+  // 7. 33–36 秒：鈕扣電池從上面放進中心（正極那幾條線壓在它上面）
+  tl.to("#cellg", { opacity: 1, y: 0, duration: 1.6, ease: "power3.out" }, 33);
+  tl.add(() => { for (let i = 10; i < N; i++) $("spokesTop").appendChild(segs[i]); }, 33.9);
+  tl.call(() => {}, null, 36);
+  // 8. 36–42 秒：五個頂點依序亮起，接著一起呼吸
+  leds.forEach((g, i) => {
+    const t = 36 + i * .55;
+    tl.to(glows[i], { opacity: 1, duration: .5, ease: "power2.out" }, t);
+    tl.to(g.querySelector(".chip"), { attr: { fill: "#fff7cf" }, duration: .3 }, t);
+  });
+  tl.to({}, { duration: 2.5 });
+
+  let breathe;
+  tl.eventCallback("onComplete", () => {
+    breathe = gsap.to(glows, { opacity: .55, duration: 1.6, ease: "sine.inOut", yoyo: true, repeat: -1, stagger: { each: .12, yoyo: true, repeat: -1 } });
+    done = true;
+  });
+  tl.eventCallback("onStart", () => {});
+
+  window.__tl = tl;   // 給檢查用：看播放速度
+  let started = false, done = false;
+  const reset = () => { for (let i = 10; i < N; i++) $("segs").appendChild(segs[i]); breathe && breathe.kill(); };
+  const play = () => {
+    gsap.to("#play", { opacity: 0, duration: .3 });
+    reset(); done = false; started = true; tl.restart();
+  };
+  // 放在大地圖裡（iframe）時：點完把鍵盤交還給大地圖，按 → 才換得了站；萬一還在這裡按到方向鍵，也轉給大地圖
+  const inMap = window.parent !== window;
+  const giveBack = () => { try { window.parent.focus(); } catch (e) {} };
+  document.addEventListener("click", () => { if (!started || done) play(); if (inMap) giveBack(); });
+  if (inMap) document.addEventListener("keydown", e => {
+    if (e.key === " " || e.key === "Enter") return;
+    try { window.parent.document.dispatchEvent(new KeyboardEvent("keydown", { key: e.key, code: e.code, bubbles: true })); giveBack(); } catch (err) {}
+  });
+  document.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); play(); } });
+  window.addEventListener("message", e => { if (e.data === "w12-play") play(); });
+  if (new URLSearchParams(location.search).get("autoplay") === "1") play();
+  // 給檢查用：?t=秒數 直接停在那一秒
+  const t = parseFloat(new URLSearchParams(location.search).get("t"));
+  if (!isNaN(t)) { gsap.set("#play", { opacity: 0 }); started = true; tl.seek(t).pause(); if (t >= 33.9) for (let i = 10; i < N; i++) $("spokesTop").appendChild(segs[i]); }
+})();
+</script>
+</body>
+</html>
