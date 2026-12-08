@@ -60,7 +60,7 @@
   .blk .cap { font-size:14px; color:var(--muted); margin:0 0 10px; }
   .vid { position:relative; margin:6px 0 8px; }
   .vid video { width:100%; display:block; border-radius:8px; background:#000; }
-  .vid .sub { position:absolute; left:0; right:0; bottom:16%; text-align:center; pointer-events:none; }
+  .vid .sub { position:absolute; left:0; right:0; bottom:26%; text-align:center; pointer-events:none; }
   .vid .sub span { display:none; max-width:94%; font-size:16px; font-weight:700; line-height:1.35; color:#fff; background:rgba(0,0,0,.72); padding:2px 8px; border-radius:6px; }
   .fstart { font-size:15px; font-weight:700; color:#c8412f; margin:2px 0 6px; }
   footer { color:var(--muted); font-size:14px; padding:4px 16px 28px; }
@@ -77,10 +77,10 @@
   <p>截止 <b>12/14（一）晚上 10 點</b>。全部交到每週上傳表單，週次選 W12、選「回家」，一共六樣加一句話，做到哪一站就交哪一份：</p>
   <ol>
     <li><b>第一份，第 7 站</b>：原版遊戲的連結</li>
-    <li><b>第二份，第 11 站</b>：做遊戲那一則匯出的文件、測試那一則匯出的文件、改後遊戲的連結，再寫一句：上週別人玩、這週你自己當玩家，差在哪</li>
+    <li><b>第二份，第 11 站</b>：做遊戲那一則匯出的文件、測試那一則匯出的文件、改後遊戲的連結，再寫一句：上週別人玩、這週你自己當玩家，差在哪（上週沒做遊戲的，寫自己當玩家測，看見了什麼原本沒想到的）</li>
     <li><b>第三份，最後</b>：問答文件、三頁短講簡報</li>
   </ol>
-  <p>為什麼要做這些：12/15 期末派對，你是 OpenAI 這個專案團隊的一員，輪流上台講兩分鐘，分享這款遊戲怎麼設計出來，放 QR Code 讓台下的同學一起玩，台下每個人會用一份表單給上台的人回饋。回家做的每一步，就是你上台要講的材料。</p>
+  <p>為什麼要做這些：12/15 期末派對，你是 OpenAI 這個專案團隊的一員（每一位都是，不用分組），輪流上台講兩分鐘，分享這款遊戲怎麼設計出來，放 QR Code 讓台下的同學一起玩，台下每個人會用一份表單給上台的人回饋。回家做的每一步，就是你上台要講的材料。</p>
   <p><b>從哪一站開始</b>：今天沒來的，從第 1 站開始，一站一站往下做。今天有來、第 3 站已經送出的，打開 Gemini，按左上角的選單，在對話清單裡點開上課做遊戲的那一則，從第 4 站接著做。有來但第 3 站還沒送出的，從第 3 站開始；上課已經開了那一則，就在那一則接著填好送出。</p>
 </div>
 
@@ -137,7 +137,7 @@
   <div class="blk"><p class="when">先看文章作者自己怎麼做，影片約 2 分，有中文字幕。第 3 到 7 站就是照他做遊戲的順序排的，有兩站換成手機做得到的：他請 AI 把動畫和地圖拆開並排給他看，我們在第 6 站請它把看不到的設定攤開；他最後把遊戲裝進掌機，我們在第 7 站按分享</p>
     <div class="vid"><video controls playsinline preload="metadata" src="https://cdn.openai.com/devhub/blog/build-a-game-with-modretro-chromatic/build-a-game-with-modretro-chromatic-v8.webm"></video><div class="sub"><span></span></div></div>
     <p class="cap">影片播不出來，打開第 2 站的那篇文章，最上面那一支就是，沒有中文字幕</p></div>
-  <div class="blk"><p class="when">開一則新對話（做遊戲那一則；上課已經開了、還沒送出的，就用那一則），貼上下面這一段，把每個＿＿＿都填好再送出，括號裡的例子是提示，留著或刪掉都可以。上課已經送出這一段、手上有遊戲的，跳過這一站，到第 4 站。上週沒做遊戲的，貼上之後把第一段整段刪掉，連括號一起，換成這兩句：「上週我沒做。這一款我最想讓玩家覺得<span class="bl">＿＿＿</span>，因為<span class="bl">＿＿＿</span>。」上週有做、忘了遊戲叫什麼，按 Gemini 左上角的選單，在對話清單找上週做遊戲的那一則</p><p class="say">先說上週：我上週做的〈<span class="bl">＿＿＿</span>〉，玩家玩起來跟我希望的差在<span class="bl">＿＿＿</span>。這一款我最想做好的一件事是<span class="bl">＿＿＿</span>（例如讓第一次玩的人不用問就知道要按哪裡），因為<span class="bl">＿＿＿</span>。（上週沒做的人寫：上週我沒做。這一款我最想讓玩家覺得<span class="bl">＿＿＿</span>，因為<span class="bl">＿＿＿</span>。）
+  <div class="blk"><p class="when">打開 Gemini，開一則新對話（做遊戲那一則；上課已經開了、還沒送出的，就用那一則），貼上下面這一段，把每個＿＿＿都填好再送出，括號裡的例子是提示，留著或刪掉都可以。上課已經送出這一段、手上有遊戲的，跳過這一站，到第 4 站。上週沒做遊戲的，貼上之後把第一段整段刪掉，連括號一起，換成這兩句：「上週我沒做。這一款我最想讓玩家覺得<span class="bl">＿＿＿</span>，因為<span class="bl">＿＿＿</span>。」上週有做、忘了遊戲叫什麼，按 Gemini 左上角的選單，在對話清單找上週做遊戲的那一則</p><p class="say">先說上週：我上週做的〈<span class="bl">＿＿＿</span>〉，玩家玩起來跟我希望的差在<span class="bl">＿＿＿</span>。這一款我最想做好的一件事是<span class="bl">＿＿＿</span>（例如讓第一次玩的人不用問就知道要按哪裡），因為<span class="bl">＿＿＿</span>。（上週沒做的人寫：上週我沒做。這一款我最想讓玩家覺得<span class="bl">＿＿＿</span>，因為<span class="bl">＿＿＿</span>。）
 
 我是一間掌機公司的遊戲設計師。這台掌機的螢幕是 160×144 像素，只有十字鍵和 A、B 兩顆鍵，顏色像 Game Boy Color。請幫我做一款可以在手機上直接玩的遊戲：畫面照這台掌機的比例，畫面下方畫出十字鍵和 A、B 鍵讓我用手指按。這是一款<span class="bl">＿＿＿</span>（例如俯視角冒險、橫向跳躍）遊戲，叫〈<span class="bl">＿＿＿</span>〉：<span class="bl">＿＿＿</span>（主角）要<span class="bl">＿＿＿</span>（做什麼），<span class="bl">＿＿＿</span>（怎樣算贏）。我希望玩家玩起來覺得<span class="bl">＿＿＿</span>。</p><button class="copy">複製</button></div>
 </section>
@@ -161,12 +161,12 @@
 </section>
 <section style="--c:#3f6a4a">
   <div class="st"><span class="no">第 7 站</span><h2>分享</h2></div>
-  <div class="blk"><p class="when">在做遊戲那一則按遊戲右上角的分享，複製連結（iPhone 在右上角「⋯」裡，英文寫 Share，跳出選單按「拷貝」），打開上傳表單交原版連結，也貼進手機的備忘錄 app 存著。第 3 到 6 站照文章做法改好的這一版，就是原版，接下來照人機互動專家測完再改，兩版放在一起比</p></div>
+  <div class="blk"><p class="when">在做遊戲那一則按遊戲右上角的分享，複製連結（iPhone 在右上角「⋯」裡，英文寫 Share，跳出選單按「拷貝」），打開上傳表單交原版連結，也貼進手機的備忘錄 app 存著，前面打「原版」兩個字。第 3 到 6 站照文章做法改好的這一版，就是原版，接下來照人機互動專家測完再改，兩版放在一起比</p></div>
   <a class="go" href="https://docs.google.com/forms/d/e/1FAIpQLSesntIF4eemLFPBiRqBvV24CW4metv2eGxKRmnRmVDIZLB70Q/viewform" target="_blank" rel="noopener">打開上傳表單交原版連結：選 W12、回家，貼在「這一週的 Google 文件連結」那一格，送出</a>
 </section>
 <section style="--c:#2f6f8f">
   <div class="st"><span class="no">第 8 站</span><h2>想怎麼測</h2></div>
-  <div class="blk"><p class="when">第一段：按下面的按鍵，打開「人機互動專家」那份文件，按「建立副本」。副本打開了不用改，直接回 Gemini</p></div>
+  <div class="blk"><p class="when">人機互動專家是一份寫好的說明，存成你 Gemini 裡的技能之後，它會帶你自己當玩家測這款遊戲：排好怎麼玩幾局、每局玩完問你幾題、把每一局記下來，最後說下一版只改哪一樣。第一段：按下面的按鍵，打開「人機互動專家」那份文件，按「建立副本」。副本打開了不用改，直接回 Gemini</p></div>
   <a class="go" href="https://docs.google.com/document/d/1W0zfzHbi4A-sTTct1BjIgZafd3ZK3wJrZswO_xhPhdo/copy" target="_blank" rel="noopener">打開「人機互動專家」文件，建立副本</a>
   <div class="blk"><p class="when">第二段：回到 Gemini，開一則新對話，按「＋」，把選單往上拉，按「更多上傳選項」，再按「雲端硬碟」，在「近期」選那份副本（名字最後是「- 副本」）。貼上下面這一句再送出。會跳出一張英文卡片，開頭是 Save skill，卡片上的英文名字就是人機互動專家，把卡片往下滑，按「允許」。等一分鐘左右，Gemini 說存好了就好；它說已經有同名的技能，就是存過了，直接做第三段</p><p class="say">請把這份文件存成我的技能</p><button class="copy">複製</button></div>
   <div class="blk"><p class="when">第三段：存好了，就在同一則接著貼上下面這一句，這一則就是測試那一則。它回的第一句是「我是你的人機互動專家」，就是叫對了；照它問的回答。同一則叫不出來，開一則新對話再貼一次，之後這一則就是測試那一則</p><p class="say">請人機互動專家帶我</p><button class="copy">複製</button></div>
@@ -180,7 +180,7 @@
   <div class="st"><span class="no">第 10 站</span><h2>改一版</h2></div>
   <div class="blk"><p class="when">人機互動專家看完紀錄，會說下一版只改哪一樣、為什麼，對回哪一局的哪一句，最後面是一句「改遊戲的話」。看懂它的理由，不同意就在測試那一則跟它說你想改哪一樣，它會照你說的重寫。接著回到做遊戲那一則，先貼上下面這一段，先別送出；再回測試那一則，按人機互動專家回覆最下面的「複製」，回來貼在這一段後面再送出。切回來貼好的字不見了，就再按一次下面的「複製」重貼。改完卡住，用上面「卡住時」那兩句</p><p class="say">我自己當玩家測過了，下面是人機互動專家看完紀錄的建議。請只照建議裡「改遊戲的話」那一句改這款遊戲，其他地方不要動；改完告訴我你改了什麼。建議：</p><button class="copy">複製</button></div>
   <div class="blk"><p class="when">改好了，在做遊戲那一則打開改後的遊戲看一眼，回到測試那一則送出下面這一句，自己打也可以；照流程再玩，一樣每局送出「玩完了」、回答四題</p><p class="say">改好了</p><button class="copy">複製</button></div>
-  <div class="blk"><p class="when">人機互動專家說「流程做完了」，在做遊戲那一則按遊戲右上角的分享，複製改後的連結（iPhone 在右上角「⋯」裡，英文寫 Share，跳出選單按「拷貝」），先貼進手機的備忘錄 app 存著。再打開改後的遊戲，截兩張：一張改過的地方，短講第三頁放改後的畫面；一張整個遊戲畫面，短講第二頁用</p></div>
+  <div class="blk"><p class="when">人機互動專家說「流程做完了」，在做遊戲那一則按遊戲右上角的分享，複製改後的連結（iPhone 在右上角「⋯」裡，英文寫 Share，跳出選單按「拷貝」），先貼進手機的備忘錄 app 存著，前面打「改後」兩個字。再打開改後的遊戲，截兩張：一張改過的地方，短講第三頁放改後的畫面；一張整個遊戲畫面，短講第二頁用</p></div>
 </section>
 <section style="--c:#1f2a2e">
   <div class="st"><span class="no">第 11 站</span><h2>上傳</h2></div>
