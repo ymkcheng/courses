@@ -64,18 +64,68 @@
   .vid .sub span { display:none; max-width:94%; font-size:16px; font-weight:700; line-height:1.35; color:#fff; background:rgba(0,0,0,.72); padding:2px 8px; border-radius:6px; }
   .fstart { font-size:15px; font-weight:700; color:#c8412f; margin:2px 0 6px; }
   footer { color:var(--muted); font-size:14px; padding:4px 16px 28px; }
-  /* 2026-12-08 Kevin：回家手冊這個網頁設計成給電腦看，做的時候學生還是用手機 */
-  header, .due, .flow, section, footer { max-width:1040px; margin-left:auto; margin-right:auto; }
-  header { padding:28px 4px 12px; }
-  header h1 { font-size:30px; line-height:1.4; }
-  header p { font-size:17px; }
-  .flow { padding:16px 16px 14px; }
-  .flowsvg { display:block; margin-top:6px; }
-  button.copy { width:auto; min-width:280px; padding:10px 32px; cursor:pointer; }
-  a.go { display:inline-block; padding:10px 32px; }
-  .blk img.pic, .vid { max-width:780px; }
-  @media (max-width:1070px) { header, .due, .flow, section, footer { margin-left:12px; margin-right:12px; } }
-  @media (max-width:700px) { button.copy { width:100%; } a.go { display:block; } header h1 { font-size:24px; } }
+  /* 2026-12-08 Kevin：回家手冊這個網頁設計成給電腦看，做的時候學生還是用手機（紅筆 #996） */
+  /* 2026-12-08 Kevin：要有掌機的風格，原本看起來是 Claude 的視覺風格。照 W12 大地圖 掌機.js：
+     像素字 Fusion Pixel 12px（開源 OFL-1.1，字級用 12 的倍數）、四階綠螢幕、深灰螢幕框、機身用站色、方塊加硬陰影。不寫廠牌名字、不用廠牌標誌 */
+  @font-face { font-family:"Fusion Pixel 12px Proportional TC"; font-display:swap;
+    src:url(https://cdn.jsdelivr.net/fontsource/fonts/fusion-pixel-12px-proportional-tc@5.3.0/latin-400-normal.woff2) format("woff2"); }
+  :root { --gd:#0f380f; --gm:#306230; --gl:#8bac0f; --gll:#9bbc0f; --frame:#50505e; --red:#c8302c; }
+  body { background:#d5dac3; color:var(--gd);
+    background-image:linear-gradient(rgba(48,98,48,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(48,98,48,.07) 2px,transparent 2px);
+    background-size:24px 24px;
+    font-family:"Fusion Pixel 12px Proportional TC","PingFang TC","Noto Sans TC",sans-serif; -webkit-font-smoothing:none; font-size:24px; line-height:1.5; }
+  b, h1, h2, strong, button, a { font-weight:400; }
+  header, .due, section, footer { max-width:1040px; margin-left:auto; margin-right:auto; }
+  .flow { max-width:1240px; margin-left:auto; margin-right:auto; }
+  /* 標題是一片卡帶 */
+  header { margin-top:28px; margin-bottom:28px; background:var(--gd); color:var(--gll); padding:24px 36px 28px;
+    border:18px solid #a6a4ae; border-top:54px solid #a6a4ae; border-radius:14px 14px 6px 6px; position:relative;
+    box-shadow:inset 0 0 0 6px var(--gm), 0 10px 0 #7e7c86; }
+  header::before { content:""; position:absolute; left:6px; right:6px; top:-40px; height:26px;
+    background:repeating-linear-gradient(90deg,#8d8b95 0 12px,transparent 12px 24px); }
+  header h1 { font-size:48px; line-height:1.35; margin:0 0 12px; }
+  header p { font-size:24px; color:var(--gl); }
+  /* 要交的、流程圖：螢幕 */
+  .due { background:var(--gll); color:var(--gd); border:0; border-radius:0; padding:24px 30px;
+    box-shadow:inset 0 0 0 12px var(--frame), inset 0 0 0 16px var(--gd), 8px 8px 0 var(--gm); margin-bottom:36px; }
+  .due { padding:30px 36px; }
+  .due h2 { font-size:36px; }
+  .due p, .due li { font-size:24px; }
+  .due b { color:var(--red); }
+  .due ol { padding-left:44px; }
+  .flow { background:#c9c7d3; border:0; border-radius:20px 20px 48px 20px; padding:24px 36px 36px; margin-bottom:40px;
+    box-shadow:0 10px 0 #9d9aab; color:#2b2a33; }
+  .flow h2 { font-size:36px; margin:0 0 6px; }
+  .flow .lg { font-size:24px; color:#50505e; margin:0 0 16px; }
+  .flowsvg { display:block; margin:0 auto; box-shadow:0 0 0 12px var(--frame), 0 0 0 16px var(--gd); }
+  /* 每一站是一台掌機：機身是站色，裡面是螢幕 */
+  section { background:var(--c); padding:18px 22px 26px; border-radius:16px 16px 44px 16px; margin-top:0; margin-bottom:40px;
+    box-shadow:0 10px 0 color-mix(in srgb,var(--c) 65%,#000); }
+  .st { margin:0 0 14px; }
+  .st .no { font-size:24px; font-weight:400; border-radius:0; background:var(--gd); color:var(--gll); padding:2px 14px; box-shadow:4px 4px 0 rgba(0,0,0,.35); }
+  .st h2 { font-size:36px; color:#fff; font-weight:400; }
+  .blk { background:var(--gll); color:var(--gd); border:0; border-radius:0; padding:24px 28px; margin-bottom:16px;
+    box-shadow:inset 0 0 0 10px var(--frame), inset 0 0 0 13px var(--gd); }
+  .blk:last-child { margin-bottom:0; }
+  .blk .when { font-size:24px; color:var(--gm); }
+  .blk .say { font-size:24px; color:var(--gd); }
+  .blk.empty .say { color:var(--gm); }
+  .blk li { font-size:24px; }
+  .blk .cap { font-size:24px; color:var(--gm); }
+  button.copy { width:auto; min-width:288px; font-family:inherit; font-size:24px; padding:10px 36px; cursor:pointer; border-radius:0;
+    background:var(--gd); color:var(--gll); box-shadow:6px 6px 0 var(--gm); }
+  button.copy:active { transform:translate(4px,4px); box-shadow:2px 2px 0 var(--gm); }
+  button.copy.done { background:var(--gm); color:var(--gll); }
+  a.go { display:inline-block; font-size:24px; padding:10px 32px; border-radius:0; border:4px solid var(--gd); color:var(--gd); background:var(--gll);
+    box-shadow:6px 6px 0 var(--gm); margin:8px 0 16px; }
+  section > a.go { background:var(--gll); }
+  .blk img.pic { max-width:780px; border-radius:0; border:0; box-shadow:0 0 0 6px var(--gd); margin:12px 6px 10px; }
+  .vid { max-width:780px; margin:12px 6px; }
+  .vid video { border-radius:0; box-shadow:0 0 0 6px var(--gd); }
+  footer { font-size:24px; color:var(--gm); text-align:center; padding-bottom:40px; }
+  @media (max-width:1270px) { .flow { margin-left:12px; margin-right:12px; } }
+  @media (max-width:1070px) { header, .due, section, footer { margin-left:12px; margin-right:12px; } }
+  @media (max-width:700px) { body { font-size:24px; } button.copy { width:100%; } a.go { display:block; } header h1 { font-size:36px; } .flow { padding:16px; } }
 </style>
 </head>
 <body>
@@ -98,180 +148,211 @@
 
 <div class="flow">
   <h2>整個回家怎麼走</h2>
-  <p class="lg">由上往下是每一站的順序，每一站放在它做的那一欄。箭頭往右指到這一站做出來的東西：紅框寫「交」的要上傳，再往右指到它是第幾份；灰色的留著，後面會用到。</p>
-  <svg class="flowsvg" viewBox="0 0 1040 1485" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="PingFang TC, Noto Sans TC, sans-serif" role="img" aria-label="回家流程圖">
-<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7378"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c8412f"/></marker></defs>
-<rect x="0" y="0" width="165" height="1425" fill="#f3f1ea"/>
-<text x="82.5" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2a2e">這一頁和網頁</text>
-<rect x="165" y="0" width="165" height="1425" fill="#faf9f5"/>
-<text x="247.5" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2a2e">做遊戲那一則</text>
-<rect x="330" y="0" width="165" height="1425" fill="#f3f1ea"/>
-<text x="412.5" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2a2e">測試那一則</text>
-<rect x="495" y="0" width="165" height="1425" fill="#faf9f5"/>
-<text x="577.5" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2a2e">做簡報的工具</text>
-<text x="330" y="48" text-anchor="middle" font-size="12" fill="#6b7378">每一站放在它做的那一欄，由上往下照順序做</text>
-<text x="784.5" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2a2e">做出來的東西</text>
-<text x="976.5" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#c8412f">交哪一份</text>
-<line x1="672" y1="8" x2="672" y2="1425" stroke="#d9dcd6"/>
-<path d="M82.5,156 V180" stroke="#6b7378" stroke-width="2" fill="none" marker-end="url(#ah)"/>
-<path d="M82.5,234 V266 H247.5 V298" stroke="#6b7378" stroke-width="2" fill="none" marker-end="url(#ah)"/>
-<path d="M247.5,372 V436" stroke="#6b7378" stroke-width="2" fill="none" marker-end="url(#ah)"/>
-<path d="M247.5,510 V534" stroke="#6b7378" stroke-width="2" fill="none" marker-end="url(#ah)"/>
-<path d="M247.5,588 V612" stroke="#6b7378" stroke-width="2" fill="none" marker-end="url(#ah)"/>
-<path d="M247.5,666 V690" stroke="#6b7378" stroke-width="2" fill="none" marker-end="url(#ah)"/>
-<path d="M247.5,744 V758 H412.5 V768" stroke="#6b7378" stroke-width="2" fill="none" marker-end="url(#ah)"/>
-<path d="M412.5,842 V856 H330.0 V866" stroke="#6b7378" stroke-width="2" fill="none" marker-end="url(#ah)"/>
-<path d="M330.0,920 V954" stroke="#6b7378" stroke-width="2" fill="none" marker-end="url(#ah)"/>
-<path d="M330.0,1008 V1080" stroke="#6b7378" stroke-width="2" fill="none" marker-end="url(#ah)"/>
-<path d="M330.0,1134 V1237 H412.5 V1247" stroke="#6b7378" stroke-width="2" fill="none" marker-end="url(#ah)"/>
-<path d="M412.5,1301 V1315 H577.5 V1325" stroke="#6b7378" stroke-width="2" fill="none" marker-end="url(#ah)"/>
-<text x="94.5" y="94" font-size="14" font-weight="700" fill="#c8412f">▶ 今天沒來的，從這裡開始</text>
-<rect x="6" y="104.0" width="153" height="52" rx="9" fill="#fff" stroke="#8a6a4a" stroke-width="2.5"/>
-<rect x="14" y="110.0" width="58.16" height="18" rx="9" fill="#8a6a4a"/>
-<text x="43.08" y="123.0" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">第 1 站</text>
-<text x="16" y="146.0" font-size="15" font-weight="700" fill="#1f2a2e">接上上一週</text>
-<path d="M159,130.0 C189,130.0 652,130.0 680,130.0" stroke="#a3a8ab" stroke-width="1.6" fill="none" stroke-dasharray="4 3" marker-end="url(#ah)"/>
-<rect x="682" y="114.0" width="205" height="32" rx="7" fill="#f1f2ef"/>
-<text x="690" y="136.0" font-size="14" font-weight="400" fill="#4a5257">知道今天要再做一款</text>
-<rect x="6" y="182.0" width="153" height="52" rx="9" fill="#fff" stroke="#6a4c93" stroke-width="2.5"/>
-<rect x="14" y="188.0" width="58.16" height="18" rx="9" fill="#6a4c93"/>
-<text x="43.08" y="201.0" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">第 2 站</text>
-<text x="16" y="224.0" font-size="15" font-weight="700" fill="#1f2a2e">先當玩家</text>
-<path d="M159,208.0 C189,208.0 652,208.0 680,208.0" stroke="#a3a8ab" stroke-width="1.6" fill="none" stroke-dasharray="4 3" marker-end="url(#ah)"/>
-<rect x="682" y="184.5" width="205" height="47" rx="7" fill="#f1f2ef"/>
-<text x="690" y="206.5" font-size="14" font-weight="400" fill="#4a5257">知道文章的做法</text>
-<text x="690" y="224.5" font-size="12" fill="#6b7378">先玩幾回合，再跟 AI 說怎麼改</text>
-<text x="259.5" y="290" font-size="14" font-weight="700" fill="#c8412f">▶ 有來上課、第 3 站還沒送出的，從這裡開始</text>
-<rect x="171" y="300.0" width="153" height="72" rx="9" fill="#fff" stroke="#2f6f5e" stroke-width="2.5"/>
-<rect x="179" y="306.0" width="58.16" height="18" rx="9" fill="#2f6f5e"/>
-<text x="208.07999999999998" y="319.0" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">第 3 站</text>
-<text x="181" y="342.0" font-size="15" font-weight="700" fill="#1f2a2e">一句話講清楚要什麼</text>
-<text x="181" y="362.0" font-size="15" font-weight="700" fill="#1f2a2e">遊戲</text>
-<path d="M324,336.0 C354,336.0 652,336.0 680,336.0" stroke="#a3a8ab" stroke-width="1.6" fill="none" stroke-dasharray="4 3" marker-end="url(#ah)"/>
-<rect x="682" y="320.0" width="205" height="32" rx="7" fill="#f1f2ef"/>
-<text x="690" y="342.0" font-size="14" font-weight="400" fill="#4a5257">第一版遊戲</text>
-<text x="259.5" y="428" font-size="14" font-weight="700" fill="#c8412f">▶ 有來上課、第 3 站已經送出的，從這裡接著</text>
-<rect x="171" y="438.0" width="153" height="72" rx="9" fill="#fff" stroke="#3a7d44" stroke-width="2.5"/>
-<rect x="179" y="444.0" width="58.16" height="18" rx="9" fill="#3a7d44"/>
-<text x="208.07999999999998" y="457.0" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">第 4 站</text>
-<text x="181" y="480.0" font-size="15" font-weight="700" fill="#1f2a2e">玩幾回合，說怎樣更</text>
-<text x="181" y="500.0" font-size="15" font-weight="700" fill="#1f2a2e">好玩</text>
-<path d="M324,474.0 C354,474.0 652,474.0 680,474.0" stroke="#a3a8ab" stroke-width="1.6" fill="none" stroke-dasharray="4 3" marker-end="url(#ah)"/>
-<rect x="682" y="458.0" width="205" height="32" rx="7" fill="#f1f2ef"/>
-<text x="690" y="480.0" font-size="14" font-weight="400" fill="#4a5257">改好的遊戲</text>
-<rect x="171" y="536.0" width="153" height="52" rx="9" fill="#fff" stroke="#4d7a2e" stroke-width="2.5"/>
-<rect x="179" y="542.0" width="58.16" height="18" rx="9" fill="#4d7a2e"/>
-<text x="208.07999999999998" y="555.0" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">第 5 站</text>
-<text x="181" y="578.0" font-size="15" font-weight="700" fill="#1f2a2e">指著畫面改</text>
-<path d="M324,562.0 C354,562.0 652,562.0 680,562.0" stroke="#a3a8ab" stroke-width="1.6" fill="none" stroke-dasharray="4 3" marker-end="url(#ah)"/>
-<rect x="682" y="538.5" width="205" height="47" rx="7" fill="#f1f2ef"/>
-<text x="690" y="560.5" font-size="14" font-weight="400" fill="#4a5257">圈起來的截圖</text>
-<text x="690" y="578.5" font-size="12" fill="#6b7378">留著，簡報第三頁放「改前」</text>
-<rect x="171" y="614.0" width="153" height="52" rx="9" fill="#fff" stroke="#2e7a6c" stroke-width="2.5"/>
-<rect x="179" y="620.0" width="58.16" height="18" rx="9" fill="#2e7a6c"/>
-<text x="208.07999999999998" y="633.0" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">第 6 站</text>
-<text x="181" y="656.0" font-size="15" font-weight="700" fill="#1f2a2e">把看不見的攤開並排</text>
-<path d="M324,640.0 C354,640.0 652,640.0 680,640.0" stroke="#a3a8ab" stroke-width="1.6" fill="none" stroke-dasharray="4 3" marker-end="url(#ah)"/>
-<rect x="682" y="624.0" width="205" height="32" rx="7" fill="#f1f2ef"/>
-<text x="690" y="646.0" font-size="14" font-weight="400" fill="#4a5257">只改一項設定的遊戲</text>
-<rect x="171" y="692.0" width="153" height="52" rx="9" fill="#fff" stroke="#3f6a4a" stroke-width="2.5"/>
-<rect x="179" y="698.0" width="58.16" height="18" rx="9" fill="#3f6a4a"/>
-<text x="208.07999999999998" y="711.0" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">第 7 站</text>
-<text x="181" y="734.0" font-size="15" font-weight="700" fill="#1f2a2e">分享</text>
-<path d="M324,718.0 C354,718.0 652,718.0 680,718.0" stroke="#a3a8ab" stroke-width="1.6" fill="none" stroke-dasharray="0" marker-end="url(#ah)"/>
-<rect x="682" y="694.5" width="205" height="47" rx="7" fill="#fdeeea" stroke="#c8412f" stroke-width="2"/>
-<rect x="689" y="702.5" width="20" height="17" rx="3" fill="#c8412f"/><text x="699" y="715.5" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">交</text>
-<text x="715" y="716.5" font-size="14" font-weight="700" fill="#1f2a2e">原版遊戲的連結</text>
-<text x="690" y="734.5" font-size="12" fill="#6b7378">第 3 到 6 站做好的這一版</text>
-<path d="M887,718.0 C901,718.0 899,718.0 911,718.0" stroke="#c8412f" stroke-width="1.8" fill="none" marker-end="url(#ahr)"/>
-<rect x="336" y="770.0" width="153" height="72" rx="9" fill="#fff" stroke="#2f6f8f" stroke-width="2.5"/>
-<rect x="344" y="776.0" width="58.16" height="18" rx="9" fill="#2f6f8f"/>
-<text x="373.08" y="789.0" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">第 8 站</text>
-<text x="346" y="812.0" font-size="15" font-weight="700" fill="#1f2a2e">想怎麼測，存好人機</text>
-<text x="346" y="832.0" font-size="15" font-weight="700" fill="#1f2a2e">互動專家</text>
-<path d="M489,806.0 C519,806.0 652,806.0 680,806.0" stroke="#a3a8ab" stroke-width="1.6" fill="none" stroke-dasharray="4 3" marker-end="url(#ah)"/>
-<rect x="682" y="782.5" width="205" height="47" rx="7" fill="#f1f2ef"/>
-<text x="690" y="804.5" font-size="14" font-weight="400" fill="#4a5257">人機互動專家技能</text>
-<text x="690" y="822.5" font-size="12" fill="#6b7378">存在你的 Gemini 裡，不用交</text>
-<rect x="171" y="873.0" width="318" height="52" rx="9" fill="#fff" stroke="#8a6914" stroke-width="2.5"/>
-<rect x="179" y="879.0" width="58.16" height="18" rx="9" fill="#8a6914"/>
-<text x="208.07999999999998" y="892.0" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">第 9 站</text>
-<text x="181" y="915.0" font-size="15" font-weight="700" fill="#1f2a2e">自己當玩家測</text>
-<path d="M489,899.0 C519,899.0 652,899.0 680,899.0" stroke="#a3a8ab" stroke-width="1.6" fill="none" stroke-dasharray="4 3" marker-end="url(#ah)"/>
-<rect x="682" y="868.0" width="205" height="62" rx="7" fill="#f1f2ef"/>
-<text x="690" y="890.0" font-size="14" font-weight="400" fill="#4a5257">每一局的紀錄</text>
-<text x="690" y="908.0" font-size="12" fill="#6b7378">在做遊戲那一則玩，回測試那一則</text>
-<text x="690" y="923.0" font-size="12" fill="#6b7378">說，它替你記</text>
-<rect x="171" y="980.0" width="318" height="52" rx="9" fill="#fff" stroke="#c8412f" stroke-width="2.5"/>
-<rect x="179" y="986.0" width="64.88" height="18" rx="9" fill="#c8412f"/>
-<text x="211.44" y="999.0" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">第 10 站</text>
-<text x="181" y="1022.0" font-size="15" font-weight="700" fill="#1f2a2e">改一版</text>
-<path d="M489,1006.0 C519,1006.0 652,979.5 680,979.5" stroke="#a3a8ab" stroke-width="1.6" fill="none" stroke-dasharray="0" marker-end="url(#ah)"/>
-<rect x="682" y="956.0" width="205" height="47" rx="7" fill="#fdeeea" stroke="#c8412f" stroke-width="2"/>
-<rect x="689" y="964.0" width="20" height="17" rx="3" fill="#c8412f"/><text x="699" y="977.0" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">交</text>
-<text x="715" y="978.0" font-size="14" font-weight="700" fill="#1f2a2e">改後遊戲的連結</text>
-<text x="690" y="996.0" font-size="12" fill="#6b7378">做遊戲那一則照建議改好的這一版</text>
-<path d="M887,979.5 C901,979.5 899,1085.0 911,1085.0" stroke="#c8412f" stroke-width="1.8" fill="none" marker-end="url(#ahr)"/>
-<path d="M489,1006.0 C519,1006.0 652,1032.5 680,1032.5" stroke="#a3a8ab" stroke-width="1.6" fill="none" stroke-dasharray="4 3" marker-end="url(#ah)"/>
-<rect x="682" y="1009.0" width="205" height="47" rx="7" fill="#f1f2ef"/>
-<text x="690" y="1031.0" font-size="14" font-weight="400" fill="#4a5257">改後遊戲的兩張截圖</text>
-<text x="690" y="1049.0" font-size="12" fill="#6b7378">留著，簡報第二頁、第三頁用</text>
-<rect x="171" y="1126.5" width="318" height="52" rx="9" fill="#fff" stroke="#1f2a2e" stroke-width="2.5"/>
-<rect x="179" y="1132.5" width="64.88" height="18" rx="9" fill="#1f2a2e"/>
-<text x="211.44" y="1145.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">第 11 站</text>
-<text x="181" y="1168.5" font-size="15" font-weight="700" fill="#1f2a2e">上傳</text>
-<path d="M489,1152.5 C519,1152.5 652,1098.0 680,1098.0" stroke="#a3a8ab" stroke-width="1.6" fill="none" stroke-dasharray="0" marker-end="url(#ah)"/>
-<rect x="682" y="1082.0" width="205" height="32" rx="7" fill="#fdeeea" stroke="#c8412f" stroke-width="2"/>
-<rect x="689" y="1090.0" width="20" height="17" rx="3" fill="#c8412f"/><text x="699" y="1103.0" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">交</text>
-<text x="715" y="1104.0" font-size="14" font-weight="700" fill="#1f2a2e">做遊戲那一則的文件</text>
-<path d="M887,1098.0 C901,1098.0 899,1085.0 911,1085.0" stroke="#c8412f" stroke-width="1.8" fill="none" marker-end="url(#ahr)"/>
-<path d="M489,1152.5 C519,1152.5 652,1136.0 680,1136.0" stroke="#a3a8ab" stroke-width="1.6" fill="none" stroke-dasharray="0" marker-end="url(#ah)"/>
-<rect x="682" y="1120.0" width="205" height="32" rx="7" fill="#fdeeea" stroke="#c8412f" stroke-width="2"/>
-<rect x="689" y="1128.0" width="20" height="17" rx="3" fill="#c8412f"/><text x="699" y="1141.0" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">交</text>
-<text x="715" y="1142.0" font-size="14" font-weight="700" fill="#1f2a2e">測試那一則的文件</text>
-<path d="M887,1136.0 C901,1136.0 899,1085.0 911,1085.0" stroke="#c8412f" stroke-width="1.8" fill="none" marker-end="url(#ahr)"/>
-<path d="M489,1152.5 C519,1152.5 652,1190.5 680,1190.5" stroke="#a3a8ab" stroke-width="1.6" fill="none" stroke-dasharray="0" marker-end="url(#ah)"/>
-<rect x="682" y="1158.0" width="205" height="65" rx="7" fill="#fdeeea" stroke="#c8412f" stroke-width="2"/>
-<rect x="689" y="1166.0" width="20" height="17" rx="3" fill="#c8412f"/><text x="699" y="1179.0" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">交</text>
-<text x="715" y="1180.0" font-size="14" font-weight="700" fill="#1f2a2e">一句話：上週別人玩、這週</text>
-<text x="715" y="1198.0" font-size="14" font-weight="700" fill="#1f2a2e">自己當玩家，差在哪</text>
-<text x="690" y="1216.0" font-size="12" fill="#6b7378">寫在表單上</text>
-<path d="M887,1190.5 C901,1190.5 899,1085.0 911,1085.0" stroke="#c8412f" stroke-width="1.8" fill="none" marker-end="url(#ahr)"/>
-<rect x="336" y="1249.0" width="153" height="52" rx="9" fill="#fff" stroke="#6a3d8f" stroke-width="2.5"/>
-<rect x="344" y="1255.0" width="75.44" height="18" rx="9" fill="#6a3d8f"/>
-<text x="381.72" y="1268.0" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">短講材料 1</text>
-<text x="346" y="1291.0" font-size="15" font-weight="700" fill="#1f2a2e">訪談，做成問答文件</text>
-<path d="M489,1275.0 C519,1275.0 652,1275.0 680,1275.0" stroke="#a3a8ab" stroke-width="1.6" fill="none" stroke-dasharray="0" marker-end="url(#ah)"/>
-<rect x="682" y="1251.5" width="205" height="47" rx="7" fill="#fdeeea" stroke="#c8412f" stroke-width="2"/>
-<rect x="689" y="1259.5" width="20" height="17" rx="3" fill="#c8412f"/><text x="699" y="1272.5" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">交</text>
-<text x="715" y="1273.5" font-size="14" font-weight="700" fill="#1f2a2e">問答文件</text>
-<text x="690" y="1291.5" font-size="12" fill="#6b7378">附上第 11 站那兩份文件</text>
-<path d="M887,1275.0 C901,1275.0 899,1316.5 911,1316.5" stroke="#c8412f" stroke-width="1.8" fill="none" marker-end="url(#ahr)"/>
-<rect x="501" y="1332.0" width="153" height="52" rx="9" fill="#fff" stroke="#9a3b6e" stroke-width="2.5"/>
-<rect x="509" y="1338.0" width="75.44" height="18" rx="9" fill="#9a3b6e"/>
-<text x="546.72" y="1351.0" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">短講材料 2</text>
-<text x="511" y="1374.0" font-size="15" font-weight="700" fill="#1f2a2e">做三頁短講簡報</text>
-<path d="M654,1358.0 C684,1358.0 652,1358.0 680,1358.0" stroke="#a3a8ab" stroke-width="1.6" fill="none" stroke-dasharray="0" marker-end="url(#ah)"/>
-<rect x="682" y="1327.0" width="205" height="62" rx="7" fill="#fdeeea" stroke="#c8412f" stroke-width="2"/>
-<rect x="689" y="1335.0" width="20" height="17" rx="3" fill="#c8412f"/><text x="699" y="1348.0" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">交</text>
-<text x="715" y="1349.0" font-size="14" font-weight="700" fill="#1f2a2e">三頁短講簡報</text>
-<text x="690" y="1367.0" font-size="12" fill="#6b7378">放改後連結的 QR Code、第 5 站</text>
-<text x="690" y="1382.0" font-size="12" fill="#6b7378">和第 10 站的截圖</text>
-<path d="M887,1358.0 C901,1358.0 899,1316.5 911,1316.5" stroke="#c8412f" stroke-width="1.8" fill="none" marker-end="url(#ahr)"/>
-<rect x="913" y="680.0" width="127" height="76.0" rx="9" fill="#1f2a2e"/>
-<text x="976.5" y="714.0" text-anchor="middle" font-size="15" font-weight="700" fill="#ffd27a">交第一份</text>
-<text x="976.5" y="732.0" text-anchor="middle" font-size="12" fill="#fff">原版遊戲的連結</text>
-<rect x="913" y="949.5" width="127" height="271.0" rx="9" fill="#1f2a2e"/>
-<text x="976.5" y="1073.0" text-anchor="middle" font-size="15" font-weight="700" fill="#ffd27a">交第二份</text>
-<text x="976.5" y="1091.0" text-anchor="middle" font-size="12" fill="#fff">兩份文件、改後連結、</text>
-<text x="976.5" y="1107.0" text-anchor="middle" font-size="12" fill="#fff">那一句話</text>
-<rect x="913" y="1245.0" width="127" height="143.0" rx="9" fill="#1f2a2e"/>
-<text x="976.5" y="1304.5" text-anchor="middle" font-size="15" font-weight="700" fill="#ffd27a">交第三份</text>
-<text x="976.5" y="1322.5" text-anchor="middle" font-size="12" fill="#fff">問答文件、三頁短講</text>
-<text x="976.5" y="1338.5" text-anchor="middle" font-size="12" fill="#fff">簡報</text>
-<path d="M577.5,1384.0 V1431" stroke="#6b7378" stroke-width="2" fill="none" marker-end="url(#ah)"/>
-<rect x="6" y="1433" width="1028" height="44" rx="10" fill="#fff" stroke="#6a3d8f" stroke-width="2" stroke-dasharray="6 4"/>
-<text x="520.0" y="1461" text-anchor="middle" font-size="17" font-weight="700" fill="#6a3d8f">12/15 期末派對：打開三頁短講簡報，上台講兩分鐘</text>
+  <p class="lg">由上往下是每一站的順序，每一站放在它做的那一欄。箭頭往右指到這一站做出來的東西：紅框寫「交」的要上傳，再往右指到它是第幾份；深綠色的留著，後面會用到。</p>
+  <svg class="flowsvg" viewBox="0 0 1168 2120" width="1168" style="max-width:100%;height:auto" xmlns="http://www.w3.org/2000/svg" font-family="'Fusion Pixel 12px Proportional TC','PingFang TC','Noto Sans TC',sans-serif" shape-rendering="crispEdges" role="img" aria-label="回家流程圖">
+<defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 z" fill="#306230"/></marker><marker id="ahr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 z" fill="#c8302c"/></marker><pattern id="px" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#9bbc0f"/><rect width="2" height="2" fill="#8bac0f" opacity=".5"/></pattern></defs>
+<rect x="0" y="0" width="1168" height="2120" fill="url(#px)"/>
+<text x="110.0" y="36" text-anchor="middle" font-size="24" fill="#0f380f">不在 Gemini 裡</text>
+<rect x="220" y="0" width="220" height="2048" fill="#8bac0f" opacity=".45"/>
+<text x="330.0" y="36" text-anchor="middle" font-size="24" fill="#0f380f">做遊戲那一則</text>
+<text x="550.0" y="36" text-anchor="middle" font-size="24" fill="#0f380f">測試那一則</text>
+<text x="829.0" y="36" text-anchor="middle" font-size="24" fill="#0f380f">做出來的東西</text>
+<text x="1082.0" y="36" text-anchor="middle" font-size="24" fill="#c8302c">交哪一份</text>
+<text x="330.0" y="62" text-anchor="middle" font-size="12" fill="#306230">每一站放在它做的那一欄，由上往下照順序做</text>
+<rect x="670" y="12" width="4" height="2024" fill="#306230"/>
+<path d="M110.0,208.0 V237.0" stroke="#306230" stroke-width="4" fill="none" marker-end="url(#ah)"/>
+<path d="M110.0,322.0 V364 H330.0 V391.0" stroke="#306230" stroke-width="4" fill="none" marker-end="url(#ah)"/>
+<path d="M330.0,504.0 V573.0" stroke="#306230" stroke-width="4" fill="none" marker-end="url(#ah)"/>
+<path d="M330.0,686.0 V715.0" stroke="#306230" stroke-width="4" fill="none" marker-end="url(#ah)"/>
+<path d="M330.0,800.0 V829.0" stroke="#306230" stroke-width="4" fill="none" marker-end="url(#ah)"/>
+<path d="M330.0,942.0 V971.0" stroke="#306230" stroke-width="4" fill="none" marker-end="url(#ah)"/>
+<path d="M330.0,1056.0 V1070 H550.0 V1085.0" stroke="#306230" stroke-width="4" fill="none" marker-end="url(#ah)"/>
+<path d="M550.0,1170.0 V1184 H440.0 V1199.0" stroke="#306230" stroke-width="4" fill="none" marker-end="url(#ah)"/>
+<path d="M440.0,1284.0 V1346.0" stroke="#306230" stroke-width="4" fill="none" marker-end="url(#ah)"/>
+<path d="M440.0,1431.0 V1577.0" stroke="#306230" stroke-width="4" fill="none" marker-end="url(#ah)"/>
+<path d="M440.0,1662.0 V1760 H550.0 V1775.0" stroke="#306230" stroke-width="4" fill="none" marker-end="url(#ah)"/>
+<path d="M550.0,1888.0 V1902 H110.0 V1919.0" stroke="#306230" stroke-width="4" fill="none" marker-end="url(#ah)"/>
+<text x="124.0" y="116" font-size="24" fill="#c8302c">▶ 沒來的：從這裡開始</text>
+<rect x="16" y="130.0" width="200" height="80" fill="#306230"/>
+<rect x="13" y="127.0" width="194" height="74" fill="#9bbc0f" stroke="#8a6a4a" stroke-width="6"/>
+<rect x="22" y="136.0" width="62.31999999999999" height="20" fill="#8a6a4a"/>
+<text x="30" y="151.0" font-size="12" fill="#fff">第 1 站</text>
+<text x="24" y="186.0" font-size="24" fill="#0f380f">接上上一週</text>
+<path d="M210,164.0 H654 V164.0 H683" stroke="#306230" stroke-width="2" fill="none" stroke-dasharray="6 6" marker-end="url(#ah)"/>
+<rect x="689" y="143.0" width="290" height="52" fill="#306230"/>
+<rect x="685" y="139.0" width="288" height="50" fill="#8bac0f" stroke="#306230" stroke-width="2"/>
+<text x="696" y="174.0" font-size="24" fill="#0f380f">知道今天要再做一款</text>
+<rect x="16" y="244.0" width="200" height="80" fill="#306230"/>
+<rect x="13" y="241.0" width="194" height="74" fill="#9bbc0f" stroke="#6a4c93" stroke-width="6"/>
+<rect x="22" y="250.0" width="62.31999999999999" height="20" fill="#6a4c93"/>
+<text x="30" y="265.0" font-size="12" fill="#fff">第 2 站</text>
+<text x="24" y="300.0" font-size="24" fill="#0f380f">先當玩家</text>
+<path d="M210,278.0 H654 V278.0 H683" stroke="#306230" stroke-width="2" fill="none" stroke-dasharray="6 6" marker-end="url(#ah)"/>
+<rect x="689" y="249.0" width="290" height="68" fill="#306230"/>
+<rect x="685" y="245.0" width="288" height="66" fill="#8bac0f" stroke="#306230" stroke-width="2"/>
+<text x="696" y="280.0" font-size="24" fill="#0f380f">知道文章的做法</text>
+<text x="696" y="302.0" font-size="12" fill="#306230">先玩幾回合，再跟 AI 說怎麼改</text>
+<text x="344.0" y="384" font-size="24" fill="#c8302c">▶ 第 3 站沒送出：從這裡開始</text>
+<rect x="236" y="398.0" width="200" height="108" fill="#306230"/>
+<rect x="233" y="395.0" width="194" height="102" fill="#9bbc0f" stroke="#2f6f5e" stroke-width="6"/>
+<rect x="242" y="404.0" width="62.31999999999999" height="20" fill="#2f6f5e"/>
+<text x="250" y="419.0" font-size="12" fill="#fff">第 3 站</text>
+<text x="244" y="454.0" font-size="24" fill="#0f380f">一句話講清楚要</text>
+<text x="244" y="482.0" font-size="24" fill="#0f380f">什麼遊戲</text>
+<path d="M430,446.0 H654 V446.0 H683" stroke="#306230" stroke-width="2" fill="none" stroke-dasharray="6 6" marker-end="url(#ah)"/>
+<rect x="689" y="425.0" width="290" height="52" fill="#306230"/>
+<rect x="685" y="421.0" width="288" height="50" fill="#8bac0f" stroke="#306230" stroke-width="2"/>
+<text x="696" y="456.0" font-size="24" fill="#0f380f">第一版遊戲</text>
+<text x="344.0" y="566" font-size="24" fill="#c8302c">▶ 第 3 站已送出：從這裡接著</text>
+<rect x="236" y="580.0" width="200" height="108" fill="#306230"/>
+<rect x="233" y="577.0" width="194" height="102" fill="#9bbc0f" stroke="#3a7d44" stroke-width="6"/>
+<rect x="242" y="586.0" width="62.31999999999999" height="20" fill="#3a7d44"/>
+<text x="250" y="601.0" font-size="12" fill="#fff">第 4 站</text>
+<text x="244" y="636.0" font-size="24" fill="#0f380f">玩幾回合，說怎</text>
+<text x="244" y="664.0" font-size="24" fill="#0f380f">樣更好玩</text>
+<path d="M430,628.0 H654 V628.0 H683" stroke="#306230" stroke-width="2" fill="none" stroke-dasharray="6 6" marker-end="url(#ah)"/>
+<rect x="689" y="607.0" width="290" height="52" fill="#306230"/>
+<rect x="685" y="603.0" width="288" height="50" fill="#8bac0f" stroke="#306230" stroke-width="2"/>
+<text x="696" y="638.0" font-size="24" fill="#0f380f">改好的遊戲</text>
+<rect x="236" y="722.0" width="200" height="80" fill="#306230"/>
+<rect x="233" y="719.0" width="194" height="74" fill="#9bbc0f" stroke="#4d7a2e" stroke-width="6"/>
+<rect x="242" y="728.0" width="62.31999999999999" height="20" fill="#4d7a2e"/>
+<text x="250" y="743.0" font-size="12" fill="#fff">第 5 站</text>
+<text x="244" y="778.0" font-size="24" fill="#0f380f">指著畫面改</text>
+<path d="M430,756.0 H654 V756.0 H683" stroke="#306230" stroke-width="2" fill="none" stroke-dasharray="6 6" marker-end="url(#ah)"/>
+<rect x="689" y="727.0" width="290" height="68" fill="#306230"/>
+<rect x="685" y="723.0" width="288" height="66" fill="#8bac0f" stroke="#306230" stroke-width="2"/>
+<text x="696" y="758.0" font-size="24" fill="#0f380f">圈起來的截圖</text>
+<text x="696" y="780.0" font-size="12" fill="#306230">留著，簡報第三頁放「改前」</text>
+<rect x="236" y="836.0" width="200" height="108" fill="#306230"/>
+<rect x="233" y="833.0" width="194" height="102" fill="#9bbc0f" stroke="#2e7a6c" stroke-width="6"/>
+<rect x="242" y="842.0" width="62.31999999999999" height="20" fill="#2e7a6c"/>
+<text x="250" y="857.0" font-size="12" fill="#fff">第 6 站</text>
+<text x="244" y="892.0" font-size="24" fill="#0f380f">把看不見的攤開</text>
+<text x="244" y="920.0" font-size="24" fill="#0f380f">並排</text>
+<path d="M430,884.0 H654 V884.0 H683" stroke="#306230" stroke-width="2" fill="none" stroke-dasharray="6 6" marker-end="url(#ah)"/>
+<rect x="689" y="863.0" width="290" height="52" fill="#306230"/>
+<rect x="685" y="859.0" width="288" height="50" fill="#8bac0f" stroke="#306230" stroke-width="2"/>
+<text x="696" y="894.0" font-size="24" fill="#0f380f">只改一項設定的遊戲</text>
+<rect x="236" y="978.0" width="200" height="80" fill="#306230"/>
+<rect x="233" y="975.0" width="194" height="74" fill="#9bbc0f" stroke="#3f6a4a" stroke-width="6"/>
+<rect x="242" y="984.0" width="62.31999999999999" height="20" fill="#3f6a4a"/>
+<text x="250" y="999.0" font-size="12" fill="#fff">第 7 站</text>
+<text x="244" y="1034.0" font-size="24" fill="#0f380f">分享</text>
+<path d="M430,1012.0 H654 V1012.0 H683" stroke="#306230" stroke-width="3" fill="none" marker-end="url(#ah)"/>
+<rect x="689" y="983.0" width="290" height="68" fill="#306230"/>
+<rect x="686" y="980.0" width="286" height="64" fill="#9bbc0f" stroke="#c8302c" stroke-width="4"/>
+<rect x="696" y="992.0" width="28" height="26" fill="#c8302c"/><text x="710" y="1012.0" text-anchor="middle" font-size="24" fill="#fff">交</text>
+<text x="732" y="1014.0" font-size="24" fill="#0f380f">原版遊戲的連結</text>
+<text x="696" y="1036.0" font-size="12" fill="#306230">第 3 到 6 站做好的這一版</text>
+<path d="M974,1012.0 H988 V1012.0 H1003" stroke="#c8302c" stroke-width="3" fill="none" marker-end="url(#ahr)"/>
+<rect x="456" y="1092.0" width="200" height="80" fill="#306230"/>
+<rect x="453" y="1089.0" width="194" height="74" fill="#9bbc0f" stroke="#2f6f8f" stroke-width="6"/>
+<rect x="462" y="1098.0" width="62.31999999999999" height="20" fill="#2f6f8f"/>
+<text x="470" y="1113.0" font-size="12" fill="#fff">第 8 站</text>
+<text x="464" y="1148.0" font-size="24" fill="#0f380f">想怎麼測</text>
+<path d="M650,1126.0 H654 V1126.0 H683" stroke="#306230" stroke-width="2" fill="none" stroke-dasharray="6 6" marker-end="url(#ah)"/>
+<rect x="689" y="1097.0" width="290" height="68" fill="#306230"/>
+<rect x="685" y="1093.0" width="288" height="66" fill="#8bac0f" stroke="#306230" stroke-width="2"/>
+<text x="696" y="1128.0" font-size="24" fill="#0f380f">人機互動專家技能</text>
+<text x="696" y="1150.0" font-size="12" fill="#306230">存在你的 Gemini 裡，不用交</text>
+<rect x="236" y="1206.0" width="420" height="80" fill="#306230"/>
+<rect x="233" y="1203.0" width="414" height="74" fill="#9bbc0f" stroke="#8a6914" stroke-width="6"/>
+<rect x="242" y="1212.0" width="62.31999999999999" height="20" fill="#8a6914"/>
+<text x="250" y="1227.0" font-size="12" fill="#fff">第 9 站</text>
+<text x="244" y="1262.0" font-size="24" fill="#0f380f">自己當玩家測</text>
+<path d="M650,1240.0 H654 V1240.0 H683" stroke="#306230" stroke-width="2" fill="none" stroke-dasharray="6 6" marker-end="url(#ah)"/>
+<rect x="689" y="1211.0" width="290" height="68" fill="#306230"/>
+<rect x="685" y="1207.0" width="288" height="66" fill="#8bac0f" stroke="#306230" stroke-width="2"/>
+<text x="696" y="1242.0" font-size="24" fill="#0f380f">每一局的紀錄</text>
+<text x="696" y="1264.0" font-size="12" fill="#306230">在做遊戲那一則玩，回測試那一則說，它替你記</text>
+<rect x="236" y="1353.0" width="420" height="80" fill="#306230"/>
+<rect x="233" y="1350.0" width="414" height="74" fill="#9bbc0f" stroke="#c8412f" stroke-width="6"/>
+<rect x="242" y="1359.0" width="69.75999999999999" height="20" fill="#c8412f"/>
+<text x="250" y="1374.0" font-size="12" fill="#fff">第 10 站</text>
+<text x="244" y="1409.0" font-size="24" fill="#0f380f">改一版</text>
+<path d="M650,1387.0 H654 V1348.0 H683" stroke="#306230" stroke-width="3" fill="none" marker-end="url(#ah)"/>
+<rect x="689" y="1319.0" width="290" height="68" fill="#306230"/>
+<rect x="686" y="1316.0" width="286" height="64" fill="#9bbc0f" stroke="#c8302c" stroke-width="4"/>
+<rect x="696" y="1328.0" width="28" height="26" fill="#c8302c"/><text x="710" y="1348.0" text-anchor="middle" font-size="24" fill="#fff">交</text>
+<text x="732" y="1350.0" font-size="24" fill="#0f380f">改後遊戲的連結</text>
+<text x="696" y="1372.0" font-size="12" fill="#306230">做遊戲那一則照建議改好的這一版</text>
+<path d="M974,1348.0 H988 V1514.0 H1003" stroke="#c8302c" stroke-width="3" fill="none" marker-end="url(#ahr)"/>
+<path d="M650,1387.0 H654 V1426.0 H683" stroke="#306230" stroke-width="2" fill="none" stroke-dasharray="6 6" marker-end="url(#ah)"/>
+<rect x="689" y="1397.0" width="290" height="68" fill="#306230"/>
+<rect x="685" y="1393.0" width="288" height="66" fill="#8bac0f" stroke="#306230" stroke-width="2"/>
+<text x="696" y="1428.0" font-size="24" fill="#0f380f">改後遊戲的兩張截圖</text>
+<text x="696" y="1450.0" font-size="12" fill="#306230">留著，簡報第二頁、第三頁用</text>
+<rect x="236" y="1584.0" width="420" height="80" fill="#306230"/>
+<rect x="233" y="1581.0" width="414" height="74" fill="#9bbc0f" stroke="#1f2a2e" stroke-width="6"/>
+<rect x="242" y="1590.0" width="69.75999999999999" height="20" fill="#1f2a2e"/>
+<text x="250" y="1605.0" font-size="12" fill="#fff">第 11 站</text>
+<text x="244" y="1640.0" font-size="24" fill="#0f380f">上傳</text>
+<path d="M650,1618.0 H654 V1520.0 H683" stroke="#306230" stroke-width="3" fill="none" marker-end="url(#ah)"/>
+<rect x="689" y="1499.0" width="290" height="52" fill="#306230"/>
+<rect x="686" y="1496.0" width="286" height="48" fill="#9bbc0f" stroke="#c8302c" stroke-width="4"/>
+<rect x="696" y="1508.0" width="28" height="26" fill="#c8302c"/><text x="710" y="1528.0" text-anchor="middle" font-size="24" fill="#fff">交</text>
+<text x="732" y="1530.0" font-size="24" fill="#0f380f">做遊戲那一則的文件</text>
+<path d="M974,1520.0 H988 V1514.0 H1003" stroke="#c8302c" stroke-width="3" fill="none" marker-end="url(#ahr)"/>
+<path d="M650,1618.0 H654 V1582.0 H683" stroke="#306230" stroke-width="3" fill="none" marker-end="url(#ah)"/>
+<rect x="689" y="1561.0" width="290" height="52" fill="#306230"/>
+<rect x="686" y="1558.0" width="286" height="48" fill="#9bbc0f" stroke="#c8302c" stroke-width="4"/>
+<rect x="696" y="1570.0" width="28" height="26" fill="#c8302c"/><text x="710" y="1590.0" text-anchor="middle" font-size="24" fill="#fff">交</text>
+<text x="732" y="1592.0" font-size="24" fill="#0f380f">測試那一則的文件</text>
+<path d="M974,1582.0 H988 V1514.0 H1003" stroke="#c8302c" stroke-width="3" fill="none" marker-end="url(#ahr)"/>
+<path d="M650,1618.0 H654 V1680.0 H683" stroke="#306230" stroke-width="3" fill="none" marker-end="url(#ah)"/>
+<rect x="689" y="1623.0" width="290" height="124" fill="#306230"/>
+<rect x="686" y="1620.0" width="286" height="120" fill="#9bbc0f" stroke="#c8302c" stroke-width="4"/>
+<rect x="696" y="1632.0" width="28" height="26" fill="#c8302c"/><text x="710" y="1652.0" text-anchor="middle" font-size="24" fill="#fff">交</text>
+<text x="732" y="1654.0" font-size="24" fill="#0f380f">一句話：上週別人玩、</text>
+<text x="732" y="1682.0" font-size="24" fill="#0f380f">這週自己當玩家，</text>
+<text x="732" y="1710.0" font-size="24" fill="#0f380f">差在哪</text>
+<text x="696" y="1732.0" font-size="12" fill="#306230">寫在表單上</text>
+<path d="M974,1680.0 H988 V1514.0 H1003" stroke="#c8302c" stroke-width="3" fill="none" marker-end="url(#ahr)"/>
+<rect x="456" y="1782.0" width="200" height="108" fill="#306230"/>
+<rect x="453" y="1779.0" width="194" height="102" fill="#9bbc0f" stroke="#6a3d8f" stroke-width="6"/>
+<rect x="462" y="1788.0" width="78.88" height="20" fill="#6a3d8f"/>
+<text x="470" y="1803.0" font-size="12" fill="#fff">短講材料 1</text>
+<text x="464" y="1838.0" font-size="24" fill="#0f380f">訪談，做成問答</text>
+<text x="464" y="1866.0" font-size="24" fill="#0f380f">文件</text>
+<path d="M650,1830.0 H654 V1830.0 H683" stroke="#306230" stroke-width="3" fill="none" marker-end="url(#ah)"/>
+<rect x="689" y="1801.0" width="290" height="68" fill="#306230"/>
+<rect x="686" y="1798.0" width="286" height="64" fill="#9bbc0f" stroke="#c8302c" stroke-width="4"/>
+<rect x="696" y="1810.0" width="28" height="26" fill="#c8302c"/><text x="710" y="1830.0" text-anchor="middle" font-size="24" fill="#fff">交</text>
+<text x="732" y="1832.0" font-size="24" fill="#0f380f">問答文件</text>
+<text x="696" y="1854.0" font-size="12" fill="#306230">附上第 11 站那兩份文件</text>
+<path d="M974,1830.0 H988 V1895.0 H1003" stroke="#c8302c" stroke-width="3" fill="none" marker-end="url(#ahr)"/>
+<rect x="16" y="1926.0" width="200" height="80" fill="#306230"/>
+<rect x="13" y="1923.0" width="194" height="74" fill="#9bbc0f" stroke="#9a3b6e" stroke-width="6"/>
+<rect x="22" y="1932.0" width="78.88" height="20" fill="#9a3b6e"/>
+<text x="30" y="1947.0" font-size="12" fill="#fff">短講材料 2</text>
+<text x="24" y="1982.0" font-size="24" fill="#0f380f">做三頁短講簡報</text>
+<path d="M210,1960.0 H654 V1960.0 H683" stroke="#306230" stroke-width="3" fill="none" marker-end="url(#ah)"/>
+<rect x="689" y="1923.0" width="290" height="84" fill="#306230"/>
+<rect x="686" y="1920.0" width="286" height="80" fill="#9bbc0f" stroke="#c8302c" stroke-width="4"/>
+<rect x="696" y="1932.0" width="28" height="26" fill="#c8302c"/><text x="710" y="1952.0" text-anchor="middle" font-size="24" fill="#fff">交</text>
+<text x="732" y="1954.0" font-size="24" fill="#0f380f">三頁短講簡報</text>
+<text x="696" y="1976.0" font-size="12" fill="#306230">放改後連結的 QR Code、第 5 站和第 10 站</text>
+<text x="696" y="1992.0" font-size="12" fill="#306230">的截圖</text>
+<path d="M974,1960.0 H988 V1895.0 H1003" stroke="#c8302c" stroke-width="3" fill="none" marker-end="url(#ahr)"/>
+<rect x="1010" y="974.0" width="156" height="88.0" fill="#306230"/>
+<rect x="1004" y="968.0" width="156" height="88.0" fill="#0f380f"/>
+<text x="1082.0" y="1012.0" text-anchor="middle" font-size="24" fill="#9bbc0f">交第一份</text>
+<text x="1082.0" y="1034.0" text-anchor="middle" font-size="12" fill="#8bac0f">原版遊戲的連結</text>
+<rect x="1010" y="1310.0" width="156" height="420.0" fill="#306230"/>
+<rect x="1004" y="1304.0" width="156" height="420.0" fill="#0f380f"/>
+<text x="1082.0" y="1506.0" text-anchor="middle" font-size="24" fill="#9bbc0f">交第二份</text>
+<text x="1082.0" y="1528.0" text-anchor="middle" font-size="12" fill="#8bac0f">兩份文件、改後連結、</text>
+<text x="1082.0" y="1544.0" text-anchor="middle" font-size="12" fill="#8bac0f">一句話</text>
+<rect x="1010" y="1792.0" width="156" height="218.0" fill="#306230"/>
+<rect x="1004" y="1786.0" width="156" height="218.0" fill="#0f380f"/>
+<text x="1082.0" y="1887.0" text-anchor="middle" font-size="24" fill="#9bbc0f">交第三份</text>
+<text x="1082.0" y="1909.0" text-anchor="middle" font-size="12" fill="#8bac0f">問答文件、</text>
+<text x="1082.0" y="1925.0" text-anchor="middle" font-size="12" fill="#8bac0f">三頁短講簡報</text>
+<path d="M110.0,2004.0 V2055" stroke="#306230" stroke-width="4" fill="none" marker-end="url(#ah)"/>
+<rect x="16" y="2062" width="1142" height="48" fill="#306230"/>
+<rect x="10" y="2056" width="1142" height="48" fill="#0f380f"/>
+<text x="584.0" y="2088" text-anchor="middle" font-size="24" fill="#9bbc0f">12/15 期末派對：打開三頁短講簡報，上台講兩分鐘</text>
 </svg>
 
 </div>
