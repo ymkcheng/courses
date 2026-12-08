@@ -24,7 +24,7 @@
   .blk { background:var(--card); border:1px solid var(--line); border-left:6px solid var(--c); border-radius:12px; padding:12px 12px 12px 14px; margin-bottom:12px; }
   .blk .when { font-size:15px; color:var(--muted); margin:0 0 6px; }
   .blk .say { white-space:pre-wrap; margin:0 0 10px; font-size:18px; }
-  .blk .say .bl { white-space:nowrap; }  /* 一條填空線不折成兩段（票〇陌生檢查助手抓到，看起來像兩個空格） */
+  .blk .say .bl, .blk .when .bl { white-space:nowrap; }  /* 一條填空線不折成兩段（票〇陌生檢查助手抓到，看起來像兩個空格） */
   .blk.empty .say { color:#a3a8ab; font-style:italic; }
   button.copy { width:100%; font:inherit; font-size:18px; font-weight:700; padding:12px; border:0; border-radius:10px; background:var(--c); color:#fff; }
   button.copy:active { opacity:.8; }
@@ -74,25 +74,25 @@
     <li><b>第三次，最後</b>：問答文件、三頁短講簡報</li>
   </ol>
   <p>為什麼要做這些：12/15 期末派對，你是 OpenAI 這個專案團隊的一員，輪流上台講兩分鐘，分享這款遊戲怎麼設計出來，放 QR Code 讓台下的同學一起玩，台下每個人會用一份表單給上台的人回饋。回家做的每一步，就是你上台要講的材料。</p>
-  <p>上課做到第 3 站的，打開 Gemini，按左上角的選單，在對話清單裡點開上課做遊戲的那一則，從第 4 站接著做。上課沒來的，從第 3 站開始做一款。</p>
+  <p>上課已經送出第 3 站、手上有遊戲的，打開 Gemini，按左上角的選單，在對話清單裡點開上課做遊戲的那一則，從第 4 站接著做。上課沒來的，或晚到還沒送出第 3 站的，從第 3 站開始做一款；上課已經開了那一則、第 3 站還沒送出，就在那一則接著填好送出。</p>
 </div>
 
 <div class="flow">
   <h2>整個回家怎麼走</h2>
-  <p class="lg">左邊是每一站做什麼、在哪一則對話；右邊是這一站做出來的東西。紅框寫「交」的要上傳，灰色的留著，後面會用到。</p>
-  <div class="fr" style="--c:#2f6f5e"><div class="fn"><span class="fno">第 3 站</span><b>一句話講清楚要什麼遊戲</b><i>在做遊戲那一則（上課做到這裡的，從第 4 站接著）</i></div><div class="fo"><span class="o">第一版遊戲</span></div></div>
+  <p class="lg">左邊是每一站做什麼、在哪一則對話；右邊是這一站做出來的東西。紅框寫「交」的要上傳，在它下面那一條黑色的「第幾次上傳」一起交；灰色的留著，後面會用到。</p>
+  <div class="fr" style="--c:#2f6f5e"><div class="fn"><span class="fno">第 3 站</span><b>一句話講清楚要什麼遊戲</b><i>在做遊戲那一則（上課已送出的，從第 4 站接著）</i></div><div class="fo"><span class="o">第一版遊戲</span></div></div>
   <div class="fr" style="--c:#3a7d44"><div class="fn"><span class="fno">第 4 站</span><b>玩幾回合，說怎樣更好玩</b><i>在做遊戲那一則</i></div><div class="fo"><span class="o">改好的遊戲</span></div></div>
   <div class="fr" style="--c:#4d7a2e"><div class="fn"><span class="fno">第 5 站</span><b>指著畫面改</b><i>在做遊戲那一則</i></div><div class="fo"><span class="o">圈起來的截圖<small>留著，簡報第三頁放「改前」</small></span></div></div>
   <div class="fr" style="--c:#2e7a6c"><div class="fn"><span class="fno">第 6 站</span><b>把看不見的攤開並排</b><i>在做遊戲那一則</i></div><div class="fo"><span class="o">只改一項設定的遊戲</span></div></div>
-  <div class="fr" style="--c:#3f6a4a"><div class="fn"><span class="fno">第 7 站</span><b>分享</b><i>在做遊戲那一則</i></div><div class="fo"><span class="o hand">原版遊戲的連結</span></div></div>
+  <div class="fr" style="--c:#3f6a4a"><div class="fn"><span class="fno">第 7 站</span><b>分享</b><i>在做遊戲那一則</i></div><div class="fo"><span class="o hand">原版遊戲的連結<small>第 3 到 6 站做好的這一版</small></span></div></div>
   <div class="fup"><b>第一次上傳</b>：原版遊戲的連結</div>
   <div class="fr" style="--c:#2f6f8f"><div class="fn"><span class="fno">第 8 站</span><b>想怎麼測</b><i>開一則新對話，這一則就是測試那一則</i></div><div class="fo"><span class="o">人機互動專家技能<small>存在你的 Gemini 裡，不用交</small></span></div></div>
   <div class="fr" style="--c:#8a6914"><div class="fn"><span class="fno">第 9 站</span><b>自己當玩家測</b><i>打開做遊戲那一則的遊戲玩，玩完回測試那一則說</i></div><div class="fo"><span class="o">每一局的紀錄<small>人機互動專家記在測試那一則</small></span></div></div>
-  <div class="fr" style="--c:#c8412f"><div class="fn"><span class="fno">第 10 站</span><b>改一版</b><i>兩則來回：測試那一則給建議，做遊戲那一則改</i></div><div class="fo"><span class="o hand">改後遊戲的連結<small>先存在備忘錄 app</small></span><span class="o">改過地方的截圖<small>留著，簡報第三頁放「改後」</small></span></div></div>
+  <div class="fr" style="--c:#c8412f"><div class="fn"><span class="fno">第 10 站</span><b>改一版</b><i>兩則來回：測試那一則給建議，做遊戲那一則改</i></div><div class="fo"><span class="o hand">改後遊戲的連結<small>先存備忘錄，第 11 站交</small></span><span class="o">改後遊戲的兩張截圖<small>留著，簡報第二頁、第三頁用</small></span></div></div>
   <div class="fr" style="--c:#1f2a2e"><div class="fn"><span class="fno">第 11 站</span><b>上傳</b><i>兩則各匯出一次</i></div><div class="fo"><span class="o hand">做遊戲那一則的文件</span><span class="o hand">測試那一則的文件</span><span class="o hand">一句話：上週別人玩、這週自己當玩家，差在哪<small>寫在表單上</small></span></div></div>
   <div class="fup"><b>第二次上傳</b>：兩份文件、改後遊戲的連結、那一句話</div>
   <div class="fr" style="--c:#6a3d8f"><div class="fn"><span class="fno">短講材料 1</span><b>訪談，做成問答文件</b><i>在測試那一則，附上第 11 站那兩份文件</i></div><div class="fo"><span class="o hand">問答文件</span></div></div>
-  <div class="fr" style="--c:#9a3b6e"><div class="fn"><span class="fno">短講材料 2</span><b>做三頁短講簡報</b><i>用你熟悉的工具，照問答文件排</i></div><div class="fo"><span class="o hand">三頁短講簡報<small>放進去的：改後遊戲連結的 QR Code、第 5 站和第 10 站兩張截圖</small></span></div></div>
+  <div class="fr" style="--c:#9a3b6e"><div class="fn"><span class="fno">短講材料 2</span><b>做三頁短講簡報</b><i>用你熟悉的工具，照問答文件排</i></div><div class="fo"><span class="o hand">三頁短講簡報<small>放進去的：改後遊戲連結的 QR Code、第 5 站和第 10 站的截圖</small></span></div></div>
   <div class="fup"><b>第三次上傳</b>（短講材料 3）：問答文件、三頁短講簡報</div>
   <div class="fend">12/15 期末派對，上台講兩分鐘</div>
 </div>
@@ -100,7 +100,7 @@
 <!-- 每一段：.say 是要複製的字；站號、站名與顏色跟大地圖同一站。 -->
 <section style="--c:#2f6f5e">
   <div class="st"><span class="no">第 3 站</span><h2>一句話講清楚要什麼遊戲</h2></div>
-  <div class="blk"><p class="when">開一則新對話（做遊戲那一則），貼上下面這一段，把每個＿＿＿都填好再送出；上週沒來的，第一段只留括號裡那一句</p><p class="say">先說上週：我上週做的〈<span class="bl">＿＿＿</span>〉，玩家玩起來跟我希望的差在<span class="bl">＿＿＿</span>。這一款我最想做好的一件事是<span class="bl">＿＿＿</span>（例如讓第一次玩的人不用問就知道要按哪裡），因為<span class="bl">＿＿＿</span>。（上週沒做的人寫：上週我沒做。這一款我最想讓玩家覺得<span class="bl">＿＿＿</span>，因為<span class="bl">＿＿＿</span>。）
+  <div class="blk"><p class="when">開一則新對話（做遊戲那一則；上課已經開了、還沒送出的，就用那一則），貼上下面這一段，把每個＿＿＿都填好再送出，括號裡的例子是提示，留著或刪掉都可以。上課已經送出這一段、手上有遊戲的，跳過這一站，到第 4 站。上週沒做遊戲的，貼上之後把第一段整段刪掉，連括號一起，換成這兩句：「上週我沒做。這一款我最想讓玩家覺得<span class="bl">＿＿＿</span>，因為<span class="bl">＿＿＿</span>。」上週有做、忘了遊戲叫什麼，按 Gemini 左上角的選單，在對話清單找上週做遊戲的那一則</p><p class="say">先說上週：我上週做的〈<span class="bl">＿＿＿</span>〉，玩家玩起來跟我希望的差在<span class="bl">＿＿＿</span>。這一款我最想做好的一件事是<span class="bl">＿＿＿</span>（例如讓第一次玩的人不用問就知道要按哪裡），因為<span class="bl">＿＿＿</span>。（上週沒做的人寫：上週我沒做。這一款我最想讓玩家覺得<span class="bl">＿＿＿</span>，因為<span class="bl">＿＿＿</span>。）
 
 我是一間掌機公司的遊戲設計師。這台掌機的螢幕是 160×144 像素，只有十字鍵和 A、B 兩顆鍵，顏色像 Game Boy Color。請幫我做一款可以在手機上直接玩的遊戲：畫面照這台掌機的比例，畫面下方畫出十字鍵和 A、B 鍵讓我用手指按。這是一款<span class="bl">＿＿＿</span>（例如俯視角冒險、橫向跳躍）遊戲，叫〈<span class="bl">＿＿＿</span>〉：<span class="bl">＿＿＿</span>（主角）要<span class="bl">＿＿＿</span>（做什麼），<span class="bl">＿＿＿</span>（怎樣算贏）。我希望玩家玩起來覺得<span class="bl">＿＿＿</span>。</p><button class="copy">複製</button></div>
 </section>
@@ -124,7 +124,7 @@
 </section>
 <section style="--c:#3f6a4a">
   <div class="st"><span class="no">第 7 站</span><h2>分享</h2></div>
-  <div class="blk"><p class="when">在做遊戲那一則按遊戲右上角的分享，複製連結（iPhone 在右上角「⋯」裡，英文寫 Share，跳出選單按「拷貝」），打開上傳表單交原版連結，也貼進手機的備忘錄 app 存著。這是照文章做法做出來的原版，接下來照人機互動專家測完再改，兩版放在一起比</p></div>
+  <div class="blk"><p class="when">在做遊戲那一則按遊戲右上角的分享，複製連結（iPhone 在右上角「⋯」裡，英文寫 Share，跳出選單按「拷貝」），打開上傳表單交原版連結，也貼進手機的備忘錄 app 存著。第 3 到 6 站照文章做法改好的這一版，就是原版，接下來照人機互動專家測完再改，兩版放在一起比</p></div>
   <a class="go" href="https://docs.google.com/forms/d/e/1FAIpQLSesntIF4eemLFPBiRqBvV24CW4metv2eGxKRmnRmVDIZLB70Q/viewform" target="_blank" rel="noopener">打開上傳表單交原版連結：選 W12、回家，貼在「這一週的 Google 文件連結」那一格，送出</a>
 </section>
 <section style="--c:#2f6f8f">
@@ -132,7 +132,7 @@
   <div class="blk"><p class="when">第一段：按下面的按鍵，打開「人機互動專家」那份文件，按「建立副本」。副本打開了不用改，直接回 Gemini</p></div>
   <a class="go" href="https://docs.google.com/document/d/1W0zfzHbi4A-sTTct1BjIgZafd3ZK3wJrZswO_xhPhdo/copy" target="_blank" rel="noopener">打開「人機互動專家」文件，建立副本</a>
   <div class="blk"><p class="when">第二段：回到 Gemini，開一則新對話，按「＋」，把選單往上拉，按「更多上傳選項」，再按「雲端硬碟」，在「近期」選那份副本（名字最後是「- 副本」）。貼上下面這一句再送出。會跳出一張英文卡片，開頭是 Save skill，卡片上的英文名字就是人機互動專家，把卡片往下滑，按「允許」。等一分鐘左右，Gemini 說存好了就好；它說已經有同名的技能，就是存過了，直接做第三段</p><p class="say">請把這份文件存成我的技能</p><button class="copy">複製</button></div>
-  <div class="blk"><p class="when">第三段：存好了，就在同一則接著貼上下面這一句，這一則就是測試那一則。它回的第一句是「我是你的人機互動專家」，就是叫對了；照它問的回答。同一則叫不出來，開一則新對話再貼一次</p><p class="say">請人機互動專家帶我</p><button class="copy">複製</button></div>
+  <div class="blk"><p class="when">第三段：存好了，就在同一則接著貼上下面這一句，這一則就是測試那一則。它回的第一句是「我是你的人機互動專家」，就是叫對了；照它問的回答。同一則叫不出來，開一則新對話再貼一次，之後這一則就是測試那一則</p><p class="say">請人機互動專家帶我</p><button class="copy">複製</button></div>
   <div class="blk"><p class="when">存了超過兩分鐘還沒存好，或第三段叫不出來：在同一則貼上下面這一句，副本剛剛已經附加在這一則了。換了新對話的，先按「＋」，把選單往上拉，按「更多上傳選項」、「雲端硬碟」，在「近期」選那份副本，再貼</p><p class="say">請照這份文件裡的說明，當我的人機互動專家。開始</p><button class="copy">複製</button></div>
 </section>
 <section style="--c:#8a6914">
@@ -143,34 +143,34 @@
   <div class="st"><span class="no">第 10 站</span><h2>改一版</h2></div>
   <div class="blk"><p class="when">人機互動專家看完紀錄，會說下一版只改哪一樣、為什麼，對回哪一局的哪一句，最後面是一句「改遊戲的話」。看懂它的理由，不同意就在測試那一則跟它說你想改哪一樣，它會照你說的重寫。接著回到做遊戲那一則，先貼上下面這一段，先別送出；再回測試那一則，按人機互動專家回覆最下面的「複製」，回來貼在這一段後面再送出。切回來貼好的字不見了，就再按一次下面的「複製」重貼。改完卡住，用上面「卡住時」那兩句</p><p class="say">我自己當玩家測過了，下面是人機互動專家看完紀錄的建議。請只照建議裡「改遊戲的話」那一句改這款遊戲，其他地方不要動；改完告訴我你改了什麼。建議：</p><button class="copy">複製</button></div>
   <div class="blk"><p class="when">改好了，在做遊戲那一則打開改後的遊戲看一眼，回到測試那一則送出下面這一句，自己打也可以；照流程再玩，一樣每局送出「玩完了」、回答四題</p><p class="say">改好了</p><button class="copy">複製</button></div>
-  <div class="blk"><p class="when">人機互動專家說「流程做完了」，在做遊戲那一則按遊戲右上角的分享，複製改後的連結（iPhone 在右上角「⋯」裡，英文寫 Share，跳出選單按「拷貝」），先貼進手機的備忘錄 app 存著。再打開改後的遊戲，截一張改過的地方，短講第三頁要放改後的畫面</p></div>
+  <div class="blk"><p class="when">人機互動專家說「流程做完了」，在做遊戲那一則按遊戲右上角的分享，複製改後的連結（iPhone 在右上角「⋯」裡，英文寫 Share，跳出選單按「拷貝」），先貼進手機的備忘錄 app 存著。再打開改後的遊戲，截兩張：一張改過的地方，短講第三頁放改後的畫面；一張整個遊戲畫面，短講第二頁用</p></div>
 </section>
 <section style="--c:#1f2a2e">
   <div class="st"><span class="no">第 11 站</span><h2>上傳</h2></div>
   <div class="blk"><p class="when">做遊戲那一則、測試那一則，各貼一次下面這一句送出。畫面一直轉圈沒關係，等兩分鐘，到雲端硬碟打開那兩份文件，看第一句是不是你一開始說的；找不到就在雲端硬碟最上面的搜尋框打「完整對話」。兩份各做一次：按右上角「共用」，「一般存取權」底下按「限制」，改成「知道連結的任何人」，再按「複製連結」</p><p class="say">請把我們從第一句到現在的完整對話一字不漏、原文照錄（不要摘要或改寫），連同開發出來的軟體完整程式碼，全部放進同一份 Google 文件裡。</p><button class="copy">複製</button></div>
-  <a class="go" href="https://docs.google.com/forms/d/e/1FAIpQLSesntIF4eemLFPBiRqBvV24CW4metv2eGxKRmnRmVDIZLB70Q/viewform" target="_blank" rel="noopener">打開每週上傳表單：選 W12、回家。兩份文件，和第 10 站存在備忘錄 app 裡的改後遊戲連結，都貼在「這一週的 Google 文件連結」那一格，每拿到一條就先貼進去，一條後面打「；」。那一格下面，回答一句：上週別人玩你的遊戲、這週你自己當玩家，差在哪？寫完送出</a>
+  <a class="go" href="https://docs.google.com/forms/d/e/1FAIpQLSesntIF4eemLFPBiRqBvV24CW4metv2eGxKRmnRmVDIZLB70Q/viewform" target="_blank" rel="noopener">打開每週上傳表單：選 W12、回家。兩份文件，和第 10 站存在備忘錄 app 裡的改後遊戲連結，都貼在「這一週的 Google 文件連結」那一格，每拿到一條就先貼進去，條和條之間打「；」。那一格下面，回答一句：上週別人玩你的遊戲、這週你自己當玩家，差在哪？上週沒做遊戲的，改答：自己當玩家測，看見了什麼原本沒想到的。寫完送出</a>
 </section>
 
 <section style="--c:#6a3d8f">
   <div class="st"><span class="no">短講材料 1</span><h2>請人機互動專家訪談，做成問答文件</h2></div>
-  <div class="blk"><p class="when">回到測試那一則，就是第 8 站存好技能、第 9、10 站一直在用的那一則。按「＋」，把選單往上拉，按「更多上傳選項」，再按「雲端硬碟」，在「近期」選第 11 站匯出的那兩份文件，兩份都選；上週你整理開發流程的那份文件找得到，也一起選。貼上下面這一句再送出。它會一題問完再問下一題，一共四題，照你自己的話回答就好，不用寫得漂亮。四題問完，它會建一份 Google 文件，這就是問答文件：打開它，按右上角「共用」，「一般存取權」底下按「限制」，改成「知道連結的任何人」，再按「複製連結」，貼進備忘錄 app 存著</p><p class="say">請人機互動專家訪談我，附上的是這一週兩則的完整對話</p><button class="copy">複製</button></div>
+  <div class="blk"><p class="when">回到測試那一則，就是第 8 站存好技能、第 9、10 站一直在用的那一則。按「＋」，把選單往上拉，按「更多上傳選項」，再按「雲端硬碟」，在「近期」選第 11 站匯出的那兩份文件，兩份都選；上週回家整理的「我的開發流程與設計準則」找得到，也一起選，沒有就不用。貼上下面這一句再送出。它會一題問完再問下一題，一共四題，跟第 9 站每局問的不一樣，照你自己的話回答就好，不用寫得漂亮。四題問完，它會建一份 Google 文件，這就是問答文件：打開它，按右上角「共用」，「一般存取權」底下按「限制」，改成「知道連結的任何人」，再按「複製連結」，貼進備忘錄 app 存著</p><p class="say">請人機互動專家訪談我，附上的是這一週兩則的完整對話</p><button class="copy">複製</button></div>
   <div class="blk"><p class="when">測試那一則找不到了：開一則新對話，在輸入框打「@」，選人機互動專家，再照上面附上同樣的文件，貼同一句</p></div>
 </section>
 <section style="--c:#9a3b6e">
   <div class="st"><span class="no">短講材料 2</span><h2>做三頁短講簡報</h2></div>
-  <div class="blk"><p class="when">12/15 上台講兩分鐘，一共三頁，一頁講一件事。開頭先說一句：我是 OpenAI 專案團隊的誰，做的是哪一款遊戲</p>
+  <div class="blk"><p class="when">12/15 上台講兩分鐘，一共三頁，一頁講一件事。開頭先說一句：我是 OpenAI 專案團隊的某某（你的名字），做的是哪一款遊戲</p>
     <ul>
       <li><b>第一頁　一句話</b>：遊戲叫什麼、玩家要做什麼、為什麼會想玩</li>
-      <li><b>第二頁　玩給大家看</b>：改後遊戲連結的 QR Code，加一張遊戲畫面</li>
+      <li><b>第二頁　玩給大家看</b>：改後遊戲連結的 QR Code，加一張遊戲畫面（第 10 站截的整個畫面）</li>
       <li><b>第三頁　我自己當玩家，測完改了什麼</b>：改前、改後兩張畫面（第 5 站和第 10 站截的）；哪一局看到什麼、為什麼這樣改；哪一步是 AI 做的、哪一步是自己決定的</li>
     </ul>
     <p class="when">問答文件最後一節「短講三頁可以用的句子」，就是每一頁可以講的話。用你熟悉的工具做，Google 簡報、Canva 都可以，也可以請 AI 幫你做。請 AI 做的話，把問答文件附上，貼上下面這一段，＿＿＿填好再送出。做好之後，按「共用」改成「知道連結的任何人」，複製連結</p>
     <p class="say">請幫我做一份三頁的簡報，我要在期末派對上台講兩分鐘。我是 OpenAI 專案團隊的一員，做的遊戲叫〈<span class="bl">＿＿＿</span>〉。附上的問答文件是我自己的回答，請照最後一節「短講三頁可以用的句子」排：第一頁一句話，講遊戲叫什麼、玩家要做什麼、為什麼會想玩；第二頁玩給大家看，留一個放 QR Code 的位置和一張遊戲畫面的位置；第三頁我自己當玩家測完改了什麼，留改前、改後兩張畫面的位置，寫哪一局看到什麼、為什麼這樣改、哪一步是 AI 做的、哪一步是我自己決定的。用我的原話，不要幫我改漂亮。每一頁字少、字大，坐在最後一排也看得清楚。</p><button class="copy">複製</button></div>
-  <div class="blk"><p class="when">QR Code 這樣做：在電腦的 Chrome 打開改後遊戲的連結，按右上角的「⋮」，選「投放、儲存及分享」，再選「建立 QR 圖碼」，按「下載」，再把這張圖放進第二頁。放好之後用手機相機掃一次，打得開遊戲才算好</p></div>
+  <div class="blk"><p class="when">QR Code 這樣做：改後遊戲的連結在手機的備忘錄 app 裡，先寄給自己，在電腦的 Chrome 打開它，按右上角的「⋮」，選「投放、儲存及分享」，再選「建立 QR 圖碼」，按「下載」，再把這張圖放進第二頁。放好之後用手機相機掃一次，打得開遊戲才算好</p></div>
 </section>
 <section style="--c:#1f2a2e">
   <div class="st"><span class="no">短講材料 3</span><h2>上傳</h2></div>
-  <a class="go" href="https://docs.google.com/forms/d/e/1FAIpQLSesntIF4eemLFPBiRqBvV24CW4metv2eGxKRmnRmVDIZLB70Q/viewform" target="_blank" rel="noopener">打開每週上傳表單：選 W12、回家。問答文件和簡報兩條連結，貼在「這一週的 Google 文件連結」那一格，一條後面打「；」，送出</a>
+  <a class="go" href="https://docs.google.com/forms/d/e/1FAIpQLSesntIF4eemLFPBiRqBvV24CW4metv2eGxKRmnRmVDIZLB70Q/viewform" target="_blank" rel="noopener">打開每週上傳表單：選 W12、回家。問答文件和簡報兩條連結，貼在「這一週的 Google 文件連結」那一格，條和條之間打「；」，送出</a>
 </section>
 
 <footer>人機互動概論　W12 回家　截止 12/14（一）晚上 10 點</footer>
