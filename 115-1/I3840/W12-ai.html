@@ -97,6 +97,23 @@
     box-shadow:0 10px 0 #9d9aab; color:#2b2a33; }
   .flow h2 { font-size:36px; margin:0 0 6px; }
   .flow .lg { font-size:24px; color:#50505e; margin:0 0 16px; }
+  /* 最原本那份一站一列的流程圖（2026-12-08 Kevin：「最原本的那個流程圖不見了」，放回來，放在分欄圖前面），換成同一套掌機風格 */
+  .flist { background:var(--gll); padding:28px 30px 24px; margin:0 0 36px;
+    box-shadow:inset 0 0 0 12px var(--frame), inset 0 0 0 16px var(--gd); }
+  .flist .fr { grid-template-columns:44% 1fr; gap:16px; padding:0 0 14px; }
+  .flist .fn { border-left:8px solid var(--c); padding:2px 0 2px 12px; }
+  .flist .fn .fno { font-size:12px; border-radius:0; padding:2px 8px; background:var(--c); color:#fff; }
+  .flist .fn b { font-size:24px; color:var(--gd); }
+  .flist .fn i { font-size:12px; color:var(--gm); line-height:1.5; }
+  .flist .o { font-size:24px; line-height:1.35; border-radius:0; padding:8px 12px; background:var(--gl); color:var(--gd); box-shadow:4px 4px 0 var(--gm); }
+  .flist .o small { font-size:12px; color:var(--gm); }
+  .flist .o.hand { background:var(--gll); border:4px solid var(--red); font-weight:400; }
+  .flist .o.hand::before { border-radius:0; font-size:24px; padding:0 6px; background:var(--red); }
+  .flist .fup { background:var(--gd); color:var(--gll); border-radius:0; padding:10px 16px; margin:4px 0 20px; font-size:24px; box-shadow:4px 4px 0 var(--gm); }
+  .flist .fup b { color:var(--gll); font-weight:400; text-decoration:underline; }
+  .flist .fend { border-radius:0; border:4px dashed var(--gd); color:var(--gd); font-size:24px; font-weight:400; padding:10px; }
+  .flist .fstart { font-size:24px; font-weight:400; color:var(--red); margin:6px 0 10px; }
+  .flow h3 { font-size:36px; font-weight:400; margin:8px 0 6px; }
   .flowsvg { display:block; margin:0 auto; box-shadow:0 0 0 12px var(--frame), 0 0 0 16px var(--gd); }
   /* 每一站是一台掌機：機身是站色，裡面是螢幕 */
   section { background:var(--c); padding:18px 22px 26px; border-radius:16px 16px 44px 16px; margin-top:0; margin-bottom:40px;
@@ -148,7 +165,31 @@
 
 <div class="flow">
   <h2>整個回家怎麼走</h2>
-  <p class="lg">由上往下是每一站的順序，每一站放在它做的那一欄。箭頭往右指到這一站做出來的東西：紅框寫「交」的要上傳，再往右指到它是第幾份；深綠色的留著，後面會用到。</p>
+  <p class="lg">左邊是每一站做什麼、在哪一則對話；右邊是這一站做出來的東西。紅框寫「交」的要上傳，在它下面那一條深綠色的「交第幾份」一起交；沒有紅框的留著，後面會用到。</p>
+  <div class="flist">
+  <p class="fstart">▶ 今天沒來的，從這裡開始</p>
+  <div class="fr" style="--c:#8a6a4a"><div class="fn"><span class="fno">第 1 站</span><b>接上上一週</b><i>看兩張圖</i></div><div class="fo"><span class="o">知道今天要再做一款</span></div></div>
+  <div class="fr" style="--c:#6a4c93"><div class="fn"><span class="fno">第 2 站</span><b>先當玩家</b><i>玩 FlapGPT，讀文章的例子</i></div><div class="fo"><span class="o">知道文章的做法<small>先玩幾回合，再跟 AI 說怎麼改</small></span></div></div>
+  <p class="fstart">▶ 有來上課、第 3 站還沒送出的，從這裡開始</p>
+  <div class="fr" style="--c:#2f6f5e"><div class="fn"><span class="fno">第 3 站</span><b>一句話講清楚要什麼遊戲</b><i>在做遊戲那一則</i></div><div class="fo"><span class="o">第一版遊戲</span></div></div>
+  <p class="fstart">▶ 有來上課、第 3 站已經送出的，從這裡接著</p>
+  <div class="fr" style="--c:#3a7d44"><div class="fn"><span class="fno">第 4 站</span><b>玩幾回合，說怎樣更好玩</b><i>在做遊戲那一則</i></div><div class="fo"><span class="o">改好的遊戲</span></div></div>
+  <div class="fr" style="--c:#4d7a2e"><div class="fn"><span class="fno">第 5 站</span><b>指著畫面改</b><i>在做遊戲那一則</i></div><div class="fo"><span class="o">圈起來的截圖<small>留著，簡報第三頁放「改前」</small></span></div></div>
+  <div class="fr" style="--c:#2e7a6c"><div class="fn"><span class="fno">第 6 站</span><b>把看不見的攤開並排</b><i>在做遊戲那一則</i></div><div class="fo"><span class="o">只改一項設定的遊戲</span></div></div>
+  <div class="fr" style="--c:#3f6a4a"><div class="fn"><span class="fno">第 7 站</span><b>分享</b><i>在做遊戲那一則</i></div><div class="fo"><span class="o hand">原版遊戲的連結<small>第 3 到 6 站做好的這一版</small></span></div></div>
+  <div class="fup"><b>交第一份</b>：原版遊戲的連結</div>
+  <div class="fr" style="--c:#2f6f8f"><div class="fn"><span class="fno">第 8 站</span><b>想怎麼測</b><i>開一則新對話，這一則就是測試那一則</i></div><div class="fo"><span class="o">人機互動專家技能<small>存在你的 Gemini 裡，不用交</small></span></div></div>
+  <div class="fr" style="--c:#8a6914"><div class="fn"><span class="fno">第 9 站</span><b>自己當玩家測</b><i>打開做遊戲那一則的遊戲玩，玩完回測試那一則說</i></div><div class="fo"><span class="o">每一局的紀錄<small>人機互動專家記在測試那一則</small></span></div></div>
+  <div class="fr" style="--c:#c8412f"><div class="fn"><span class="fno">第 10 站</span><b>改一版</b><i>兩則來回：測試那一則給建議，做遊戲那一則改</i></div><div class="fo"><span class="o hand">改後遊戲的連結<small>先存起來，第 11 站交</small></span><span class="o">改後遊戲的兩張截圖<small>留著，簡報第二頁、第三頁用</small></span></div></div>
+  <div class="fr" style="--c:#1f2a2e"><div class="fn"><span class="fno">第 11 站</span><b>上傳</b><i>兩則各匯出一次</i></div><div class="fo"><span class="o hand">做遊戲那一則的文件</span><span class="o hand">測試那一則的文件</span><span class="o hand">一句話：上週別人玩、這週自己當玩家，差在哪<small>寫在表單上</small></span></div></div>
+  <div class="fup"><b>交第二份</b>：兩份文件、改後連結、那一句話</div>
+  <div class="fr" style="--c:#6a3d8f"><div class="fn"><span class="fno">短講材料 1</span><b>訪談，做成問答文件</b><i>在測試那一則，附上第 11 站那兩份文件</i></div><div class="fo"><span class="o hand">問答文件</span></div></div>
+  <div class="fr" style="--c:#9a3b6e"><div class="fn"><span class="fno">短講材料 2</span><b>做三頁短講簡報</b><i>用你熟悉的工具，照問答文件排</i></div><div class="fo"><span class="o hand">三頁短講簡報<small>放進去的：改後遊戲連結的 QR Code、第 5 站和第 10 站的截圖</small></span></div></div>
+  <div class="fup"><b>交第三份</b>：問答文件、三頁短講簡報</div>
+  <div class="fend">12/15 期末派對，上台講兩分鐘</div>
+  </div>
+  <h3>同一件事畫成一張圖</h3>
+  <p class="lg">由上往下是每一站的順序，每一站放在它做的那一欄。箭頭往右指到這一站做出來的東西：紅框寫「交」的要上傳，再往右指到它是第幾份；沒有紅框的留著，後面會用到。</p>
   <svg class="flowsvg" viewBox="0 0 1168 2120" width="1168" style="max-width:100%;height:auto" xmlns="http://www.w3.org/2000/svg" font-family="'Fusion Pixel 12px Proportional TC','PingFang TC','Noto Sans TC',sans-serif" shape-rendering="crispEdges" role="img" aria-label="回家流程圖">
 <defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 z" fill="#306230"/></marker><marker id="ahr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 z" fill="#c8302c"/></marker><pattern id="px" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#9bbc0f"/><rect width="2" height="2" fill="#8bac0f" opacity=".5"/></pattern></defs>
 <rect x="0" y="0" width="1168" height="2120" fill="url(#px)"/>
