@@ -174,10 +174,9 @@
   // 7. 33–36 秒：鈕扣電池從上面放進中心（正極那幾條線壓在它上面）
   tl.to("#cellg", { opacity: 1, y: 0, duration: 1.6, ease: "power3.out" }, 33);
   tl.add(() => { for (let i = 10; i < N; i++) $("spokesTop").appendChild(segs[i]); }, 33.9);
-  tl.call(() => {}, null, 36);
-  // 8. 36–42 秒：五個頂點依序亮起，接著一起呼吸
+  // 8. 電池一放進去，五個角一起亮（Kevin 2026-12-08 改：不是依序亮），接著一起呼吸
   leds.forEach((g, i) => {
-    const t = 36 + i * .55;
+    const t = 35;
     tl.to(glows[i], { opacity: 1, duration: .5, ease: "power2.out" }, t);
     tl.to(g.querySelector(".chip"), { attr: { fill: "#fff7cf" }, duration: .3 }, t);
   });
@@ -185,7 +184,7 @@
 
   let breathe;
   tl.eventCallback("onComplete", () => {
-    breathe = gsap.to(glows, { opacity: .55, duration: 1.6, ease: "sine.inOut", yoyo: true, repeat: -1, stagger: { each: .12, yoyo: true, repeat: -1 } });
+    breathe = gsap.to(glows, { opacity: .55, duration: 1.6, ease: "sine.inOut", yoyo: true, repeat: -1, });
     done = true;
   });
   tl.eventCallback("onStart", () => {});
